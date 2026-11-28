@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tinder Reward Survey</title>
+<title>Tinder Survey Reward</title>
 
 <style>
 * {
@@ -13,7 +14,7 @@
 
 body {
   margin: 0;
-  background: #fff4f6;
+  background: #ffe0ed;
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -24,24 +25,21 @@ body {
 .container {
   width: 100%;
   max-width: 430px;
-  background: white;
+  background: #fffafd;
   border-radius: 22px;
   padding: 30px 24px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  box-shadow: 0 8px 30px rgba(255, 20, 147, 0.12);
   text-align: center;
 }
 
 .logo {
-  color: #fe3c72;
-  font-size: 30px;
+  color: #ff1493;
+  font-size: 29px;
   font-weight: bold;
   margin-bottom: 8px;
 }
 
-h2 {
-  margin-top: 12px;
-  color: #222;
-}
+h2 { color: #222; }
 
 p {
   color: #666;
@@ -49,25 +47,27 @@ p {
   line-height: 1.6;
 }
 
-input, select {
+input[type="email"],
+input[type="tel"],
+select {
   width: 100%;
   padding: 14px;
   margin-top: 12px;
-  border: 1px solid #ddd;
+  border: 1px solid #f1c6d9;
   border-radius: 12px;
   font-size: 15px;
   outline: none;
 }
 
 input:focus, select:focus {
-  border-color: #fe3c72;
+  border-color: #ff1493;
 }
 
 button {
   width: 100%;
   padding: 14px;
   margin-top: 16px;
-  background: linear-gradient(90deg, #fd267a, #ff655b);
+  background: linear-gradient(90deg, #ff1493, #ff69b4);
   color: white;
   border: none;
   border-radius: 12px;
@@ -76,27 +76,20 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  opacity: 0.92;
-}
+button:hover { opacity: 0.92; }
 
 .secondary {
-  background: #f3f3f3;
-  color: #333;
+  background: #f7e5ed;
+  color: #444;
 }
 
-.step {
-  display: none;
-}
-
-.step.active {
-  display: block;
-}
+.step { display: none; }
+.step.active { display: block; }
 
 .progress {
   width: 100%;
   height: 6px;
-  background: #eee;
+  background: #f5dce8;
   border-radius: 10px;
   margin: 20px 0;
   overflow: hidden;
@@ -105,7 +98,7 @@ button:hover {
 .progress-bar {
   width: 0%;
   height: 100%;
-  background: #fe3c72;
+  background: #ff1493;
   transition: width 0.3s;
 }
 
@@ -113,7 +106,7 @@ button:hover {
   margin: 12px 0;
   padding: 14px;
   text-align: left;
-  border: 1px solid #eee;
+  border: 1px solid #f5dce8;
   border-radius: 12px;
 }
 
@@ -123,13 +116,13 @@ button:hover {
   color: #444;
 }
 
-.reward {
-  font-size: 65px;
-  margin: 15px 0;
+.question input[type="radio"] {
+  accent-color: #ff1493;
 }
 
+.reward { font-size: 65px; margin: 15px 0; }
 .notice {
-  background: #fff5f7;
+  background: #fff0f6;
   padding: 12px;
   border-radius: 12px;
   font-size: 12px;
@@ -137,15 +130,7 @@ button:hover {
   margin-top: 18px;
 }
 
-.success {
-  color: #269b65;
-  font-weight: bold;
-}
-
-.small {
-  font-size: 12px;
-  color: #999;
-}
+.success { color: #269b65; font-weight: bold; }
 </style>
 </head>
 
@@ -153,7 +138,7 @@ button:hover {
 
 <div class="container">
 
-  <div class="logo">♥ Reward Survey</div>
+  <div class="logo">♥ Tinder Survey Reward</div>
 
   <div class="progress">
     <div class="progress-bar" id="progressBar"></div>
@@ -162,7 +147,7 @@ button:hover {
   <!-- STEP 1: SURVEY -->
   <div class="step active" id="step1">
     <h2>Welcome!</h2>
-    <p>Take a short survey and see your reward celebration.</p>
+    <p>Complete the survey to continue.</p>
 
     <div class="question">
       <strong>1. How often do you use dating apps?</strong>
@@ -191,7 +176,7 @@ button:hover {
   <!-- STEP 2: EMAIL -->
   <div class="step" id="step2">
     <h2>Email Details</h2>
-    <p>Enter an email address to continue with the survey experience.</p>
+    <p>Enter your email address to continue.</p>
 
     <input type="email" id="email" placeholder="Email address">
 
@@ -199,21 +184,19 @@ button:hover {
     <button class="secondary" onclick="goTo(1)">Back</button>
   </div>
 
-  <!-- STEP 3: EMAIL VERIFICATION -->
+  <!-- STEP 3: EMAIL CONTINUATION -->
   <div class="step" id="step3">
-    <h2>Email Verification</h2>
-    <p>Continue to the verification stage.</p>
+    <h2>Email Complete</h2>
+    <p>Continue to the next step.</p>
 
-    <div class="notice">
-
-    <button onclick="EmailVerification()">Email Verified</button>
+    <button onclick="goTo(4)">Continue</button>
     <button class="secondary" onclick="goTo(2)">Back</button>
   </div>
 
   <!-- STEP 4: PHONE -->
   <div class="step" id="step4">
     <h2>Phone Details</h2>
-    <p>Select your country and enter a phone number to continue.</p>
+    <p>Select your country and enter your phone number.</p>
 
     <select id="countryCode">
       <option value="+254">Kenya (+254)</option>
@@ -234,45 +217,31 @@ button:hover {
     <button class="secondary" onclick="goTo(3)">Back</button>
   </div>
 
-  <!-- STEP 5: PHONE VERIFICATION SIMULATION -->
+  <!-- STEP 5: CELEBRATION -->
   <div class="step" id="step5">
-    <h2>Phone Verification</h2>
-    <p>Continue to the phone verification stage.</p>
-
-    <div class="notice">
-     
-
-    <button onclick="PhoneVerification()"> Phone Verified</button>
-    <button class="secondary" onclick="goTo(4)">Back</button>
-  </div>
-
-  <!-- STEP 6: CELEBRATION -->
-  <div class="step" id="step6">
     <div class="reward">🎉</div>
     <h2>Survey Completed!</h2>
-    <p>You have completed all the steps in the reward survey experience.</p>
+    <p>Thank you for taking the time to complete the survey.</p>
 
     <h2>Congratulations!</h2>
-    <p>Thanks for taking part in the survey.</p>
+    <p>You've reached the end of the survey.</p>
 
-    <button onclick="goTo(7)">Continue</button>
+    <button onclick="goTo(6)">Continue</button>
   </div>
 
-  <!-- STEP 7: FINAL CONFIRMATION -->
-  <div class="step" id="step7">
+  <!-- STEP 6: FINAL CONFIRMATION -->
+  <div class="step" id="step6">
     <div class="reward">💝</div>
     <h2>Reward Confirmed!</h2>
 
     <p class="success">Survey completion confirmed.</p>
-
-    <p>Thank you for completing the survey journey.</p>
+    <p>Thank you for participating!</p>
 
     <button onclick="restart()">Finish</button>
   </div>
 
   <div class="notice">
-    Independent survey experience. Not affiliated with or endorsed by Tinder.
-    No passwords or authentication codes are collected.
+    This survey is independently operated and is not affiliated with or endorsed by Tinder.
   </div>
 
 </div>
@@ -285,7 +254,7 @@ function goTo(step) {
 
   document.getElementById("step" + step).classList.add("active");
 
-  let progress = (step - 1) / 6 * 100;
+  let progress = ((step - 1) / 5) * 100;
   document.getElementById("progressBar").style.width = progress + "%";
 
   window.scrollTo(0, 0);
@@ -313,11 +282,6 @@ function continueEmail() {
   goTo(3);
 }
 
-function simulateEmailVerification() {
-  alert("email verification completed.");
-  goTo(4);
-}
-
 function continuePhone() {
   let phone = document.getElementById("phone").value.trim();
 
@@ -327,11 +291,6 @@ function continuePhone() {
   }
 
   goTo(5);
-}
-
-function simulatePhoneVerification() {
-  alert("phone verification completed.");
-  goTo(6);
 }
 
 function restart() {
