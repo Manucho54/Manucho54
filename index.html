@@ -4,456 +4,595 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reward Survey</title>
+<title>Reward Survey Demo</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;padding:20px;font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#fff0f3,#fce4ec);
- color:#29232b;min-height:100vh;
- display:flex;justify-content:center;align-items:center;
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #fff0f3, #fce4ec);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #333;
 }
-.container{
- width:100%;max-width:480px;background:white;
- border-radius:24px;padding:28px 23px;
- box-shadow:0 12px 40px rgba(0,0,0,.10);
- text-align:center;position:relative;z-index:2;
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  border-radius: 24px;
+  padding: 28px 23px;
+  box-shadow: 0 12px 40px rgba(220, 70, 110, .12);
 }
-.icon{font-size:48px;margin-bottom:12px}
-h1{font-size:27px;margin:8px 0 12px}
-h2{font-size:22px}
-.subtitle{color:#777;line-height:1.5;margin-bottom:24px}
-.page{display:none}
-.page.active{display:block}
-.reward{
- border:2px solid #eee;border-radius:16px;padding:17px;
- margin:13px 0;cursor:pointer;text-align:left;transition:.2s;
+
+.page { display: none; }
+.page.active { display: block; }
+
+h1 {
+  text-align: center;
+  font-size: 26px;
+  margin: 8px 0 12px;
 }
-.reward.selected{
- border-color:#f05279;background:#fff1f4;
- box-shadow:0 4px 14px #f0527920;
+
+.subtitle {
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 24px;
 }
-.reward h3{margin:0 0 7px}
-.reward p{margin:0;color:#777;font-size:14px}
-button{
- border:0;border-radius:30px;padding:15px 20px;width:100%;
- font-size:16px;font-weight:bold;cursor:pointer;margin-top:15px;
- background:linear-gradient(90deg,#ff5279,#fa7895);color:white;
+
+.gift {
+  text-align: center;
+  font-size: 48px;
 }
-button:disabled{opacity:.45;cursor:not-allowed}
-.secondary{background:#777}
-input,select{
- width:100%;padding:14px;border:1px solid #ddd;
- border-radius:11px;font-size:16px;margin:9px 0;
+
+.reward {
+  border: 2px solid #eee;
+  border-radius: 17px;
+  padding: 17px;
+  margin: 12px 0;
+  cursor: pointer;
+  transition: .2s;
 }
-.option{
- display:block;padding:14px;margin:10px 0;
- border:1px solid #eee;border-radius:12px;text-align:left;cursor:pointer;
+
+.reward:hover {
+  transform: translateY(-2px);
+  border-color: #f4a2b6;
 }
-.option:has(input:checked){border-color:#f05279;background:#fff1f4}
-.option input{width:auto;margin:0 10px 0 0}
-.progress{height:8px;background:#eee;border-radius:20px;overflow:hidden;margin:20px 0}
-.progress div{height:100%;width:0;background:#f05279;transition:.3s}
-.small{font-size:13px;color:#888;line-height:1.5}
-.success{font-size:65px;margin:10px}
-.status{color:#e34d75;font-weight:bold}
-.error{color:#d22;margin-top:10px}
-.notice{
- padding:12px;background:#fff6e7;border-radius:12px;
- font-size:13px;line-height:1.5;color:#795b31;margin:12px 0;
+
+.reward.selected {
+  border-color: #f05279;
+  background: #fff1f5;
 }
-.share-row{display:flex;gap:8px;flex-wrap:wrap}
-.share-row button{flex:1;min-width:100px;font-size:13px}
-.trophy{font-size:80px;display:inline-block;animation:bounce 1s infinite}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
-.confetti{
- position:fixed;top:-30px;pointer-events:none;z-index:5;
- animation:fall linear forwards;
+
+.reward h3 { margin: 0 0 8px; }
+.reward p { margin: 4px 0; color: #666; font-size: 14px; }
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ff5279, #fa7895);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 16px;
 }
-@keyframes fall{
- 0%{transform:translateY(-5vh) rotate(0);opacity:1}
- 100%{transform:translateY(115vh) rotate(800deg);opacity:0}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
 }
-.floating{
- position:fixed;bottom:-50px;pointer-events:none;z-index:1;
- animation:floatUp linear forwards;
+
+.secondary {
+  background: #f3f3f3;
+  color: #444;
 }
-@keyframes floatUp{
- from{transform:translateY(0) rotate(0);opacity:.9}
- to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+
+.notice {
+  background: #fff5f7;
+  border: 1px solid #ffe0e8;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #885767;
+  margin-top: 18px;
+  text-align: center;
 }
-.footer{margin-top:20px;color:#aaa;font-size:11px;line-height:1.5}
-.toast{
- position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
- background:#282136;color:#fff;padding:12px 20px;border-radius:30px;
- z-index:20;display:none
+
+.progress {
+  height: 8px;
+  background: #eee;
+  border-radius: 20px;
+  margin: 15px 0 22px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #ff5279, #fa7895);
+  transition: width .3s;
+}
+
+.question {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 18px 0;
+}
+
+.option {
+  display: block;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 13px;
+  margin: 9px 0;
+  cursor: pointer;
+}
+
+.option:has(input:checked) {
+  border-color: #f05279;
+  background: #fff1f5;
+}
+
+.option input { margin-right: 9px; }
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"] {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.small {
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.celebration {
+  text-align: center;
+}
+
+.celebration h1 {
+  color: #e84c76;
+}
+
+.trophy {
+  font-size: 70px;
+  animation: bounce 1.2s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-12px); }
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  animation: fall 4s linear forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width:400px) {
+  .card { padding: 22px 17px; }
+  h1 { font-size: 23px; }
 }
 </style>
 </head>
+
 <body>
 
-<div class="container">
+<div class="card">
 
-<!-- PAGE 1 -->
-<section class="page active" id="p1">
- <div class="icon">🎁</div>
- <h1>Choose Your Reward</h1>
- <p class="subtitle">Select your preferred reward option before continuing to the survey.</p>
+<!-- PAGE 1: REWARD SELECTION (FIRST SCREEN) -->
+<section id="p1" class="page active">
+  <div class="gift">🎁</div>
+  <h1>Choose Your Reward</h1>
+  <p class="subtitle">
+    Select your preferred promotional reward option before continuing to the survey.
+  </p>
 
- <div class="reward" onclick="chooseReward(this,'Platinum')">
-  <h3>💎 Platinum</h3><p>1 Week — Premium features</p>
- </div>
- <div class="reward" onclick="chooseReward(this,'Plus')">
-  <h3>☀️ Plus</h3><p>2 Weeks — Unlimited likes & more</p>
- </div>
- <div class="reward" onclick="chooseReward(this,'Gold')">
-  <h3>⭐ Gold</h3><p>1 Month — See who likes you</p>
- </div>
+  <div class="reward" onclick="selectReward('Platinum',this)">
+    <h3>💎 Platinum</h3>
+    <p><b>1 Week</b></p>
+    <p>Premium features</p>
+  </div>
 
- <button id="start" disabled onclick="next(2)">Start Survey</button>
- <p class="small">Independent survey. Reward descriptions are illustrative and do not guarantee a prize.</p>
+  <div class="reward" onclick="selectReward('Plus',this)">
+    <h3>☀️ Plus</h3>
+    <p><b>2 Weeks</b></p>
+    <p>Unlimited likes &amp; more</p>
+  </div>
+
+  <div class="reward" onclick="selectReward('Gold',this)">
+    <h3>⭐ Gold</h3>
+    <p><b>1 Month</b></p>
+    <p>See who likes you</p>
+  </div>
+
+  <button id="startBtn" disabled onclick="goTo('p2')">
+    Start Survey
+  </button>
+
+  <div class="notice">
+    Independent survey demonstration. Not affiliated with Tinder.
+    These reward options are illustrative only and do not provide an actual
+    subscription, prize, or payout.
+  </div>
 </section>
 
-<!-- PAGE 2 -->
-<section class="page" id="p2">
- <div class="icon">🌍</div>
- <h1>Select Your Language</h1>
- <p class="subtitle">Choose your preferred language.</p>
- <select id="language">
-  <option>English</option><option>Kiswahili</option><option>Français</option>
-  <option>Español</option><option>Português</option>
-  <option>Bahasa Indonesia</option><option>Bahasa Malaysia</option>
-  <option>العربية</option><option>Hausa</option><option>Yorùbá</option>
- </select>
- <button onclick="startQuestions()">Continue</button>
- <button class="secondary" onclick="next(1)">Back</button>
-</section>
+<!-- PAGE 2: LANGUAGE -->
+<section id="p2" class="page">
+  <h1>🌍 Select Language</h1>
+  <p class="subtitle">Choose your preferred language to continue.</p>
 
-<!-- PAGE 3 -->
-<section class="page" id="p3">
- <div class="icon">📝</div>
- <h1>Survey Questions</h1>
- <p id="questionCount" class="small"></p>
- <div class="progress"><div id="bar"></div></div>
- <h3 id="question"></h3>
- <div id="answers"></div>
- <p id="surveyError" class="error"></p>
- <button onclick="answerNext()">Continue</button>
- <button class="secondary" onclick="previousQuestion()">Back</button>
-</section>
-
-<!-- PAGE 4 -->
-<section class="page" id="p4">
- <div class="success">✅</div>
- <h1>Survey Completed!</h1>
- <p class="subtitle">Thank you for completing all seven questions.</p>
- <button onclick="next(5)">Continue</button>
- <button class="secondary" onclick="next(3)">Back</button>
-</section>
-
-<!-- PAGE 5 -->
-<section class="page" id="p5">
- <div class="icon">📧</div>
- <h1>Email Entry</h1>
- <p class="subtitle">Enter a fictional email for this demonstration.</p>
- <div class="notice">Demo only. Nothing entered is sent or saved.</div>
- <input type="email" id="email" placeholder="demo@example.test" autocomplete="off">
- <p id="emailMessage" class="error"></p>
- <button onclick="continueEmail()">Continue</button>
- <button class="secondary" onclick="next(4)">Back</button>
-</section>
-
-<!-- PAGE 6: SIMULATED PASSWORD -->
-<section class="page" id="p6">
- <div class="icon">🔒</div>
- <h1>Demo Password</h1>
- <p class="subtitle">This screen is for testing the survey interface only.</p>
- <div class="notice">Use a fictional password. Never enter an actual account password. This demo does not transmit or store this field.</div>
- <input type="password" id="fakePassword" placeholder="Type a fictional password" autocomplete="off">
- <p id="passwordMessage" class="error"></p>
- <button onclick="continuePassword()">Continue</button>
- <button class="secondary" onclick="next(5)">Back</button>
-</section>
-
-<!-- PAGE 7: SIMULATED EMAIL CODE -->
-<section class="page" id="p7">
- <div class="icon">✉️</div>
- <h1>Demo Email Code</h1>
- <p class="subtitle">Enter the example code to continue.</p>
- <div class="notice">No email is sent. Demonstration code: <strong>1234</strong></div>
- <input id="emailCode" placeholder="Demo code" inputmode="numeric" maxlength="4" autocomplete="off">
- <p id="emailCodeMessage" class="error"></p>
- <button onclick="checkEmailCode()">Verify demo code</button>
- <button class="secondary" onclick="next(6)">Back</button>
-</section>
-
-<!-- PAGE 8: PHONE -->
-<section class="page" id="p8">
- <div class="icon">📱</div>
- <h1>Phone Number</h1>
- <p class="subtitle">Enter a fictional phone number for this demo.</p>
- <div class="notice">No SMS or call will be sent.</div>
- <div style="display:flex;gap:8px">
-  <select id="country" style="width:42%">
-   <option value="+254">Kenya +254</option>
-   <option value="+1">USA +1</option>
-   <option value="+44">UK +44</option>
-   <option value="+255">Tanzania +255</option>
-   <option value="+256">Uganda +256</option>
-   <option value="+27">South Africa +27</option>
-   <option value="+91">India +91</option>
-   <option value="+234">Nigeria +234</option>
-   <option value="+61">Australia +61</option>
-   <option value="+971">UAE +971</option>
+  <select id="language" style="width:100%;padding:14px;border-radius:12px;border:1px solid #ddd;">
+    <option>English</option>
+    <option>Kiswahili</option>
+    <option>Français</option>
+    <option>Español</option>
+    <option>Português</option>
+    <option>Bahasa Indonesia</option>
+    <option>Bahasa Malaysia</option>
+    <option>العربية</option>
+    <option>Hausa</option>
+    <option>Yorùbá</option>
   </select>
-  <input id="phone" type="tel" placeholder="Test number" style="width:58%" autocomplete="off">
- </div>
- <p id="phoneMessage" class="error"></p>
- <button onclick="continuePhone()">Continue</button>
- <button class="secondary" onclick="next(7)">Back</button>
+
+  <button onclick="beginSurvey()">Continue</button>
+  <button class="secondary" onclick="goTo('p1')">Back</button>
 </section>
 
-<!-- PAGE 9: SIMULATED PHONE CODE -->
-<section class="page" id="p9">
- <div class="icon">📲</div>
- <h1>Demo Phone Code</h1>
- <p class="subtitle">Enter the example code to continue.</p>
- <div class="notice">No SMS is sent. Demonstration code: <strong>1234</strong></div>
- <input id="phoneCode" placeholder="Demo code" inputmode="numeric" maxlength="4" autocomplete="off">
- <p id="phoneCodeMessage" class="error"></p>
- <button onclick="checkPhoneCode()">Verify demo code</button>
- <button class="secondary" onclick="next(8)">Back</button>
+<!-- PAGE 3: SURVEY -->
+<section id="p3" class="page">
+  <h1>📝 Survey</h1>
+  <div class="progress"><div class="progressFill" id="fill"></div></div>
+  <p class="small" id="questionNumber"></p>
+  <div class="question" id="questionText"></div>
+  <div id="answers"></div>
+  <button id="nextQuestion" onclick="nextQuestion()" disabled>Next</button>
+  <button class="secondary" onclick="previousQuestion()">Back</button>
 </section>
 
-<!-- PAGE 10: COMPLETION -->
-<section class="page" id="p10">
- <div class="success">🎉</div>
- <h1>Survey Complete!</h1>
- <p class="subtitle">You've reached the end of the survey demonstration.</p>
- <button onclick="showFinal()">View Celebration</button>
- <button class="secondary" onclick="next(9)">Back</button>
+<!-- PAGE 4: SURVEY COMPLETED -->
+<section id="p4" class="page">
+  <div class="gift">🎊</div>
+  <h1>Survey Completed!</h1>
+  <p class="subtitle">
+    Thank you for completing the survey.
+    Continue through the demonstration.
+  </p>
+  <button onclick="goTo('p5')">Continue</button>
+</section>
+
+<!-- PAGE 5: DEMO EMAIL -->
+<section id="p5" class="page">
+  <h1>📧 Email Demo</h1>
+  <p class="subtitle">
+    Enter a sample email address for this demonstration.
+    Nothing will be sent or saved.
+  </p>
+  <input id="demoEmail" type="email" placeholder="example@email.com">
+  <button onclick="goTo('p6')">Continue</button>
+  <button class="secondary" onclick="goTo('p4')">Back</button>
+</section>
+
+<!-- PAGE 6: FAKE PASSWORD DEMO -->
+<section id="p6" class="page">
+  <h1>🔐 Password Simulation</h1>
+  <p class="subtitle">
+    Demonstration only. Do not enter a real password.
+    Use any fake text to continue.
+  </p>
+  <input type="password" placeholder="Fake demo password only">
+  <button onclick="goTo('p7')">Continue</button>
+  <button class="secondary" onclick="goTo('p5')">Back</button>
+</section>
+
+<!-- PAGE 7: FAKE EMAIL CODE -->
+<section id="p7" class="page">
+  <h1>✉️ Verification Demo</h1>
+  <p class="subtitle">
+    This is a simulated verification step.
+    No code will be sent to your email.
+  </p>
+  <div class="notice">Demo code: <b>1234</b></div>
+  <input type="text" placeholder="Enter demo code 1234">
+  <button onclick="goTo('p8')">Verify Demo Code</button>
+  <button class="secondary" onclick="goTo('p6')">Back</button>
+</section>
+
+<!-- PAGE 8: PHONE DEMO -->
+<section id="p8" class="page">
+  <h1>📱 Phone Demo</h1>
+  <p class="subtitle">
+    Use a sample phone number only. No SMS will be sent.
+  </p>
+
+  <div style="display:flex;gap:8px;">
+    <select id="countryCode" style="padding:12px;border-radius:12px;border:1px solid #ddd;">
+      <option value="+254">🇰🇪 +254</option>
+      <option value="+1">🇺🇸 +1</option>
+      <option value="+44">🇬🇧 +44</option>
+      <option value="+91">🇮🇳 +91</option>
+      <option value="+27">🇿🇦 +27</option>
+      <option value="+234">🇳🇬 +234</option>
+      <option value="+256">🇺🇬 +256</option>
+      <option value="+255">🇹🇿 +255</option>
+    </select>
+    <input type="tel" placeholder="Demo phone number">
+  </div>
+
+  <button onclick="goTo('p9')">Continue</button>
+  <button class="secondary" onclick="goTo('p7')">Back</button>
+</section>
+
+<!-- PAGE 9: FAKE PHONE CODE -->
+<section id="p9" class="page">
+  <h1>📲 Phone Verification Demo</h1>
+  <p class="subtitle">
+    Simulated phone verification. No messages or codes are sent.
+  </p>
+  <div class="notice">Demo code: <b>1234</b></div>
+  <input type="text" placeholder="Enter demo code 1234">
+  <button onclick="goTo('p10')">Continue</button>
+  <button class="secondary" onclick="goTo('p8')">Back</button>
+</section>
+
+<!-- PAGE 10: FINAL CONFIRMATION -->
+<section id="p10" class="page">
+  <div class="gift">✨</div>
+  <h1>Demo Completed!</h1>
+  <p class="subtitle">
+    All demonstration steps are complete.
+  </p>
+  <button onclick="goTo('p11')">See Celebration</button>
 </section>
 
 <!-- PAGE 11: CELEBRATION -->
-<section class="page" id="p11">
- <div class="trophy">🏆</div>
- <h1>🎉 Reward Confirmed! 🎉</h1>
- <p class="status">Demo Completed · 100%</p>
- <div class="progress"><div style="width:100%;background:#f05279"></div></div>
- <h2>Reward Activated!</h2>
- <p class="subtitle">Your survey demonstration is complete!</p>
- <p><strong>Selected reward:</strong> <span id="finalReward"></span></p>
- <h3>Share with a friend</h3>
- <p class="small">Share this independent survey demonstration.</p>
+<section id="p11" class="page celebration">
+  <div class="trophy">🏆</div>
+  <h1>Reward Confirmed!</h1>
+  <p><b>Almost there! 100%</b></p>
 
- <div class="share-row">
-  <button onclick="share('whatsapp')">WhatsApp</button>
-  <button onclick="share('telegram')">Telegram</button>
-  <button onclick="share('twitter')">Twitter</button>
-  <button onclick="copyLink()">Copy link</button>
- </div>
+  <div class="progress">
+    <div class="progressFill" style="width:100%"></div>
+  </div>
 
- <div class="notice">Demo confirmation only. No subscription, reward, or payout has been issued.</div>
- <button class="secondary" onclick="restart()">Start Again</button>
+  <h2>🎉 Demo Celebration! 🎉</h2>
+  <h2>Reward Activated!</h2>
+  <p>Your demo journey is complete!</p>
+
+  <div class="reward selected" id="finalReward"></div>
+
+  <button onclick="sharePage()">Share with a Friend 💌</button>
+
+  <button onclick="shareWhatsApp()">Share on WhatsApp</button>
+
+  <button onclick="shareTelegram()">Share on Telegram</button>
+
+  <button onclick="shareTwitter()">Share on X</button>
+
+  <button class="secondary" onclick="location.reload()">Start Again</button>
+
+  <div class="notice">
+    This is a demonstration confirmation only.
+    No Tinder subscription, reward, prize, or payout has been issued.
+    No passwords, verification codes, or entered details are transmitted
+    or stored by this page.
+  </div>
 </section>
 
-<div class="footer">
- Independent Survey Reward · Demonstration only · Not affiliated with Tinder
 </div>
-</div>
-
-<div class="toast" id="toast"></div>
 
 <script>
-let selectedReward="";
-let currentQuestion=0;
-let answers=[];
-let celebrationStarted=false;
+let selectedReward = "";
+let questionIndex = 0;
+let surveyAnswers = [];
 
-const questions=[
- {q:"What is your age group?",a:["18–24","25–34","35–44","45–54","55 or above"]},
- {q:"How often do you use Tinder?",a:["Every day","A few times a week","Once a week","A few times a month","Rarely"]},
- {q:"What is your primary goal on Tinder?",a:["Serious relationship","Casual dating","Making friends","Networking","Just browsing"]},
- {q:"How satisfied are you with match quality?",a:["Very satisfied","Satisfied","Neutral","Dissatisfied","Very dissatisfied"]},
- {q:"Have you met anyone in person from Tinder?",a:["Yes, multiple people","Yes, one person","No, but planning to","No, not interested","Still looking"]},
- {q:"Would you recommend Tinder to a friend?",a:["Definitely yes","Probably yes","Not sure","Probably no","Definitely no"]},
- {q:"What feature do you use the most?",a:["Swiping","Super Likes","Boost","Passport","Video chat"]}
+const questions = [
+  {
+    q: "What is your age group?",
+    a: ["18–24", "25–34", "35–44", "45–54", "55 or above"]
+  },
+  {
+    q: "How often do you use Tinder?",
+    a: ["Every day", "A few times a week", "Once a week", "A few times a month", "Rarely"]
+  },
+  {
+    q: "What is your primary goal on Tinder?",
+    a: ["Serious relationship", "Casual dating", "Making friends", "Networking", "Just browsing"]
+  },
+  {
+    q: "How satisfied are you with match quality?",
+    a: ["Very satisfied", "Satisfied", "Neutral", "Dissatisfied", "Very dissatisfied"]
+  },
+  {
+    q: "Have you met anyone in person from Tinder?",
+    a: ["Yes, multiple people", "Yes, one person", "No, but planning to", "No, not interested", "Still looking"]
+  },
+  {
+    q: "Would you recommend Tinder to a friend?",
+    a: ["Definitely yes", "Probably yes", "Not sure", "Probably no", "Definitely no"]
+  },
+  {
+    q: "What feature do you use the most?",
+    a: ["Swiping", "Super Likes", "Boost", "Passport", "Video chat"]
+  }
 ];
 
-function next(n){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById("p"+n).classList.add("active");
- window.scrollTo(0,0);
+function selectReward(name, element) {
+  selectedReward = name;
+
+  document.querySelectorAll(".reward").forEach(card => {
+    card.classList.remove("selected");
+  });
+
+  element.classList.add("selected");
+  document.getElementById("startBtn").disabled = false;
 }
 
-function chooseReward(el,name){
- document.querySelectorAll(".reward").forEach(r=>r.classList.remove("selected"));
- el.classList.add("selected");
- selectedReward=name;
- document.getElementById("start").disabled=false;
+function goTo(id) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  if (id === "p11") {
+    document.getElementById("finalReward").innerHTML =
+      "<h3>🎁 Selected Demo Option: " + selectedReward +
+      "</h3><p>Illustrative reward only</p>";
+
+    launchConfetti();
+  }
 }
 
-function startQuestions(){
- currentQuestion=0;
- answers=[];
- showQuestion();
- next(3);
-}
-
-function showQuestion(){
- let q=questions[currentQuestion];
- document.getElementById("questionCount").textContent=
- "Question "+(currentQuestion+1)+" of 7";
- document.getElementById("question").textContent=q.q;
- document.getElementById("bar").style.width=((currentQuestion+1)/7*100)+"%";
- document.getElementById("surveyError").textContent="";
- document.getElementById("answers").innerHTML=q.a.map((a,i)=>`
-  <label class="option">
-   <input type="radio" name="answer" value="${i}" ${answers[currentQuestion]===i?"checked":""}>
-   ${a}
-  </label>`).join("");
-}
-
-function answerNext(){
- let choice=document.querySelector('input[name="answer"]:checked');
- if(!choice){
-  document.getElementById("surveyError").textContent="Please select an answer before continuing.";
-  return;
- }
- answers[currentQuestion]=Number(choice.value);
- if(currentQuestion<6){
-  currentQuestion++;
+function beginSurvey() {
+  questionIndex = 0;
+  surveyAnswers = [];
   showQuestion();
- }else{
-  next(4);
- }
+  goTo("p3");
 }
 
-function previousQuestion(){
- if(currentQuestion>0){
-  currentQuestion--;
-  showQuestion();
- }else{
-  next(2);
- }
+function showQuestion() {
+  const question = questions[questionIndex];
+
+  document.getElementById("questionNumber").textContent =
+    "Question " + (questionIndex + 1) + " of " + questions.length;
+
+  document.getElementById("questionText").textContent = question.q;
+
+  document.getElementById("fill").style.width =
+    ((questionIndex + 1) / questions.length * 100) + "%";
+
+  const answerArea = document.getElementById("answers");
+  answerArea.innerHTML = "";
+
+  question.a.forEach(answer => {
+    const label = document.createElement("label");
+    label.className = "option";
+
+    label.innerHTML =
+      '<input type="radio" name="answer" value="' +
+      answer.replace(/"/g, "&quot;") + '">' + answer;
+
+    answerArea.appendChild(label);
+  });
+
+  document.getElementById("nextQuestion").disabled = true;
+
+  answerArea.querySelectorAll("input").forEach(input => {
+    input.addEventListener("change", () => {
+      document.getElementById("nextQuestion").disabled = false;
+    });
+  });
 }
 
-function continueEmail(){
- let email=document.getElementById("email").value.trim();
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-  document.getElementById("emailMessage").textContent="Enter a valid demo email format.";
-  return;
- }
- next(6);
+function nextQuestion() {
+  const selected = document.querySelector('input[name="answer"]:checked');
+  if (!selected) return;
+
+  surveyAnswers[questionIndex] = selected.value;
+
+  if (questionIndex < questions.length - 1) {
+    questionIndex++;
+    showQuestion();
+  } else {
+    goTo("p4");
+  }
 }
 
-function continuePassword(){
- let password=document.getElementById("fakePassword").value;
- if(!password){
-  document.getElementById("passwordMessage").textContent="Enter a fictional demo password to continue.";
-  return;
- }
- next(7);
+function previousQuestion() {
+  if (questionIndex > 0) {
+    questionIndex--;
+    showQuestion();
+  } else {
+    goTo("p2");
+  }
 }
 
-function checkEmailCode(){
- if(document.getElementById("emailCode").value.trim()==="1234"){
-  next(8);
- }else{
-  document.getElementById("emailCodeMessage").textContent="Use the displayed demo code 1234.";
- }
+function launchConfetti() {
+  const symbols = ["🎉", "✨", "💖", "⭐", "🎊", "💫"];
+
+  for (let i = 0; i < 40; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti";
+    piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.animationDuration = (2 + Math.random() * 4) + "s";
+    piece.style.fontSize = (14 + Math.random() * 20) + "px";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 6000);
+  }
 }
 
-function continuePhone(){
- let phone=document.getElementById("phone").value.trim();
- if(!/^[0-9\s()-]{6,18}$/.test(phone)){
-  document.getElementById("phoneMessage").textContent="Enter a fictional test number.";
-  return;
- }
- next(9);
+function sharePage() {
+  if (navigator.share) {
+    navigator.share({
+      title: "Survey Demonstration",
+      text: "I completed a survey demonstration!",
+      url: location.href
+    });
+  } else {
+    alert("Sharing is not supported on this browser. Copy the page link to share.");
+  }
 }
 
-function checkPhoneCode(){
- if(document.getElementById("phoneCode").value.trim()==="1234"){
-  next(10);
- }else{
-  document.getElementById("phoneCodeMessage").textContent="Use the displayed demo code 1234.";
- }
+function shareWhatsApp() {
+  window.open(
+    "https://wa.me/?text=" +
+    encodeURIComponent("I completed a survey demo! " + location.href),
+    "_blank"
+  );
 }
 
-function showFinal(){
- document.getElementById("finalReward").textContent=selectedReward;
- next(11);
- if(!celebrationStarted){
-  celebrationStarted=true;
-  launchConfetti();
-  setInterval(launchConfetti,3000);
-  setInterval(createFloating,700);
- }
+function shareTelegram() {
+  window.open(
+    "https://t.me/share/url?url=" +
+    encodeURIComponent(location.href) +
+    "&text=" +
+    encodeURIComponent("Survey demonstration completed!"),
+    "_blank"
+  );
 }
 
-function launchConfetti(){
- const symbols=["🎉","✨","⭐","💗","🎊","🟠","💜","🌟"];
- for(let i=0;i<90;i++){
-  const el=document.createElement("div");
-  el.className="confetti";
-  el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-  el.style.left=Math.random()*100+"vw";
-  el.style.fontSize=(12+Math.random()*25)+"px";
-  el.style.animationDuration=(3+Math.random()*4)+"s";
-  document.body.appendChild(el);
-  setTimeout(()=>el.remove(),7500);
- }
-}
-
-function createFloating(){
- const symbols=["💗","⭐","✨","💖","🌟","🎈"];
- const el=document.createElement("div");
- el.className="floating";
- el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
- el.style.left=Math.random()*100+"vw";
- el.style.fontSize=(15+Math.random()*20)+"px";
- el.style.animationDuration=(5+Math.random()*5)+"s";
- document.body.appendChild(el);
- setTimeout(()=>el.remove(),10000);
-}
-
-function share(platform){
- const url=encodeURIComponent(location.href);
- const message=encodeURIComponent("I completed an independent survey!");
- const links={
-  whatsapp:"https://wa.me/?text="+message+"%20"+url,
-  telegram:"https://t.me/share/url?url="+url+"&text="+message,
-  twitter:"https://twitter.com/intent/tweet?url="+url+"&text="+message
- };
- window.open(links[platform],"_blank");
-}
-
-function copyLink(){
- navigator.clipboard.writeText(location.href)
-  .then(()=>toast("Link copied!"))
-  .catch(()=>toast("Unable to copy link"));
-}
-
-function toast(message){
- const el=document.getElementById("toast");
- el.textContent=message;
- el.style.display="block";
- setTimeout(()=>el.style.display="none",2500);
-}
-
-function restart(){
- selectedReward="";
- currentQuestion=0;
- answers=[];
- celebrationStarted=false;
- document.querySelectorAll(".reward").forEach(r=>r.classList.remove("selected"));
- document.getElementById("start").disabled=true;
- ["email","fakePassword","emailCode","phone","phoneCode"].forEach(id=>{
-  document.getElementById(id).value="";
- });
- next(1);
+function shareTwitter() {
+  window.open(
+    "https://twitter.com/intent/tweet?text=" +
+    encodeURIComponent("I completed a survey demo!") +
+    "&url=" +
+    encodeURIComponent(location.href),
+    "_blank"
+  );
 }
 </script>
+
 </body>
 </html>
