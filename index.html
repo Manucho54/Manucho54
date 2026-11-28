@@ -28,15 +28,14 @@ body {
   background: #fffafd;
   border-radius: 22px;
   padding: 30px 24px;
-  box-shadow: 0 8px 30px rgba(255, 20, 147, 0.12);
+  box-shadow: 0 8px 30px rgba(255,20,147,.12);
   text-align: center;
 }
 
 .logo {
   color: #ff1493;
-  font-size: 29px;
+  font-size: 28px;
   font-weight: bold;
-  margin-bottom: 8px;
 }
 
 h2 { color: #222; }
@@ -76,7 +75,7 @@ button {
   cursor: pointer;
 }
 
-button:hover { opacity: 0.92; }
+button:hover { opacity: .92; }
 
 .secondary {
   background: #f7e5ed;
@@ -99,7 +98,7 @@ button:hover { opacity: 0.92; }
   width: 0%;
   height: 100%;
   background: #ff1493;
-  transition: width 0.3s;
+  transition: width .3s;
 }
 
 .question {
@@ -121,6 +120,7 @@ button:hover { opacity: 0.92; }
 }
 
 .reward { font-size: 65px; margin: 15px 0; }
+
 .notice {
   background: #fff0f6;
   padding: 12px;
@@ -130,7 +130,10 @@ button:hover { opacity: 0.92; }
   margin-top: 18px;
 }
 
-.success { color: #269b65; font-weight: bold; }
+.success {
+  color: #269b65;
+  font-weight: bold;
+}
 </style>
 </head>
 
@@ -144,10 +147,10 @@ button:hover { opacity: 0.92; }
     <div class="progress-bar" id="progressBar"></div>
   </div>
 
-  <!-- STEP 1: SURVEY -->
+  <!-- SURVEY -->
   <div class="step active" id="step1">
     <h2>Welcome!</h2>
-    <p>Complete the survey to continue.</p>
+    <p>Complete the survey below.</p>
 
     <div class="question">
       <strong>1. How often do you use dating apps?</strong>
@@ -173,10 +176,10 @@ button:hover { opacity: 0.92; }
     <button onclick="finishSurvey()">Complete Survey</button>
   </div>
 
-  <!-- STEP 2: EMAIL -->
+  <!-- EMAIL -->
   <div class="step" id="step2">
     <h2>Email Details</h2>
-    <p>Enter your email address to continue.</p>
+    <p>Enter your email address.</p>
 
     <input type="email" id="email" placeholder="Email address">
 
@@ -184,7 +187,7 @@ button:hover { opacity: 0.92; }
     <button class="secondary" onclick="goTo(1)">Back</button>
   </div>
 
-  <!-- STEP 3: EMAIL CONTINUATION -->
+  <!-- EMAIL CONTINUE -->
   <div class="step" id="step3">
     <h2>Email Complete</h2>
     <p>Continue to the next step.</p>
@@ -193,7 +196,7 @@ button:hover { opacity: 0.92; }
     <button class="secondary" onclick="goTo(2)">Back</button>
   </div>
 
-  <!-- STEP 4: PHONE -->
+  <!-- PHONE -->
   <div class="step" id="step4">
     <h2>Phone Details</h2>
     <p>Select your country and enter your phone number.</p>
@@ -217,23 +220,22 @@ button:hover { opacity: 0.92; }
     <button class="secondary" onclick="goTo(3)">Back</button>
   </div>
 
-  <!-- STEP 5: CELEBRATION -->
+  <!-- CELEBRATION -->
   <div class="step" id="step5">
     <div class="reward">🎉</div>
     <h2>Survey Completed!</h2>
     <p>Thank you for taking the time to complete the survey.</p>
 
     <h2>Congratulations!</h2>
-    <p>You've reached the end of the survey.</p>
+    <p>You have reached the end of the survey.</p>
 
     <button onclick="goTo(6)">Continue</button>
   </div>
 
-  <!-- STEP 6: FINAL CONFIRMATION -->
+  <!-- FINAL PAGE -->
   <div class="step" id="step6">
     <div class="reward">💝</div>
     <h2>Reward Confirmed!</h2>
-
     <p class="success">Survey completion confirmed.</p>
     <p>Thank you for participating!</p>
 
@@ -241,7 +243,8 @@ button:hover { opacity: 0.92; }
   </div>
 
   <div class="notice">
-    This survey is independently operated and is not affiliated with or endorsed by Tinder.
+    Independent survey. Not affiliated with or endorsed by Tinder.
+    No real reward is being offered through this page.
   </div>
 
 </div>
@@ -254,16 +257,18 @@ function goTo(step) {
 
   document.getElementById("step" + step).classList.add("active");
 
-  let progress = ((step - 1) / 5) * 100;
-  document.getElementById("progressBar").style.width = progress + "%";
+  document.getElementById("progressBar").style.width =
+    ((step - 1) / 5 * 100) + "%";
 
   window.scrollTo(0, 0);
 }
 
 function finishSurvey() {
-  if (!document.querySelector('input[name="q1"]:checked') ||
-      !document.querySelector('input[name="q2"]:checked') ||
-      !document.querySelector('input[name="q3"]:checked')) {
+  if (
+    !document.querySelector('input[name="q1"]:checked') ||
+    !document.querySelector('input[name="q2"]:checked') ||
+    !document.querySelector('input[name="q3"]:checked')
+  ) {
     alert("Please answer all survey questions first.");
     return;
   }
@@ -272,7 +277,7 @@ function finishSurvey() {
 }
 
 function continueEmail() {
-  let email = document.getElementById("email").value.trim();
+  const email = document.getElementById("email").value.trim();
 
   if (!email || !email.includes("@") || !email.includes(".")) {
     alert("Please enter a valid email address.");
@@ -283,9 +288,9 @@ function continueEmail() {
 }
 
 function continuePhone() {
-  let phone = document.getElementById("phone").value.trim();
+  const phone = document.getElementById("phone").value.trim();
 
-  if (phone.length < 7) {
+  if (phone.replace(/\D/g, "").length < 7) {
     alert("Please enter a valid phone number.");
     return;
   }
@@ -294,7 +299,7 @@ function continuePhone() {
 }
 
 function restart() {
-  document.querySelectorAll('input[type="radio"]').forEach(function(el) {
+  document.querySelectorAll('input[type="radio"]').forEach(el => {
     el.checked = false;
   });
 
