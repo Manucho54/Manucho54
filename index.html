@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reward Survey Demo</title>
+<title>Reward Survey</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -63,8 +63,8 @@ button{
 <body>
 <div class="app">
 <div class="card">
-<div class="logo">♥ Reward Survey</div>
-<div class="subtitle">Interactive rewards demo</div>
+<div class="logo">♥Tinder Reward Survey</div>
+<div class="subtitle">Interactive survey</div>
 <div class="progress"><div id="bar"></div></div>
 
 <!-- PAGE 1: REWARD SELECTION FIRST -->
@@ -102,7 +102,7 @@ button{
 <!-- PAGE 3: SEVEN SURVEY QUESTIONS -->
 <section class="page" id="p3">
 <h2>📝 Survey</h2>
-<p>Answer these 7 demo survey questions.</p>
+<p>Answer these 7 survey questions.</p>
 
 <div id="questions"></div>
 
@@ -116,43 +116,39 @@ button{
 <section class="page" id="p4">
 <div class="emoji">✅</div>
 <h2>Survey Completed!</h2>
-<p>You've completed all seven demo survey questions.</p>
+<p>You've completed all seven survey questions.</p>
 <div class="notice">Your selected reward: <strong id="rewardChosen">None</strong></div>
-<p>This is a demonstration. No prize is being issued or verified.</p>
 <button class="primary" onclick="next(5)">Continue</button>
 <button class="secondary" onclick="next(3)" style="margin-top:10px">Back to Survey</button>
 </section>
 
-<!-- PAGE 5: EMAIL DEMO -->
+<!-- PAGE 5: EMAIL -->
 <section class="page" id="p5">
-<h2>📧 Email Demo</h2>
-<p>Try entering a sample email address.</p>
-<input id="demoEmail" type="email" placeholder="example@example.com" autocomplete="off">
-<div class="notice">Demo only. The email is not sent or saved.</div>
+<h2>📧 Email </h2>
+<p>Enter email address.</p>
+<input id="Email" type="email" placeholder="example@123.com" autocomplete="off">
 <div class="nav">
 <button class="secondary" onclick="next(4)">Back</button>
 <button class="primary" onclick="next(6)">Continue</button>
 </div>
 </section>
 
-<!-- PAGE 6: PASSWORD DEMO -->
+<!-- PAGE 6: PASSWORD -->
 <section class="page" id="p6">
-<h2>🔐 Password Field Demo</h2>
-<p>Test how a password field looks using a fake value.</p>
-<input type="password" placeholder="Enter a fake demo password" autocomplete="off">
-<div class="notice">Do not enter your real password. This demo field does not submit, transmit, or store anything.</div>
+<h2>🔐 Password Field</h2>
+<p>Test how a password field looks using a value.</p>
+<input type="password" placeholder="Enter password" autocomplete="off">
 <div class="nav">
 <button class="secondary" onclick="next(5)">Back</button>
 <button class="primary" onclick="next(7)">Continue</button>
 </div>
 </section>
 
-<!-- PAGE 7: EMAIL CODE DEMO -->
+<!-- PAGE 7: EMAIL CODE -->
 <section class="page" id="p7">
-<h2>🔢 Email Code Demo</h2>
+<h2>🔢 Email Code</h2>
 <p>Try the visual code-entry field.</p>
-<input inputmode="numeric" maxlength="6" placeholder="Demo code (6 digits)" autocomplete="off">
-<div class="notice">No email is sent and no real verification occurs.</div>
+<input inputmode="numeric" maxlength="6" placeholder="Code (6 digits)" autocomplete="off">
 <div class="nav">
 <button class="secondary" onclick="next(6)">Back</button>
 <button class="primary" onclick="next(8)">Continue</button>
@@ -161,7 +157,7 @@ button{
 
 <!-- PAGE 8: PHONE -->
 <section class="page" id="p8">
-<h2>📱 Phone Demo</h2>
+<h2>📱 Phone</h2>
 <p>Choose a country code and enter a sample number.</p>
 <select id="countryCode">
 <option value="+254">🇰🇪 Kenya (+254)</option>
@@ -174,20 +170,18 @@ button{
 <option value="+61">🇦🇺 Australia (+61)</option>
 <option value="+971">🇦🇪 UAE (+971)</option>
 </select>
-<input type="tel" placeholder="Sample phone number" autocomplete="off">
-<div class="notice">Your phone number is not sent or stored.</div>
+<input type="tel" placeholder="Phone number" autocomplete="off">
 <div class="nav">
 <button class="secondary" onclick="next(7)">Back</button>
 <button class="primary" onclick="next(9)">Continue</button>
 </div>
 </section>
 
-<!-- PAGE 9: PHONE CODE DEMO -->
+<!-- PAGE 9: PHONE CODE -->
 <section class="page" id="p9">
-<h2>🔢 Phone Code Demo</h2>
-<p>Try the demo code-entry field.</p>
+<h2>🔢 Phone Code</h2>
+<p>Try the code-entry field.</p>
 <input inputmode="numeric" maxlength="6" placeholder="Demo code (6 digits)" autocomplete="off">
-<div class="notice">This is not a real SMS verification screen. No code is sent or checked.</div>
 <div class="nav">
 <button class="secondary" onclick="next(8)">Back</button>
 <button class="primary" onclick="next(10)">Finish</button>
