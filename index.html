@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,15 +13,15 @@ body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #fff;
-  color: #222;
+  color: #202020;
   overflow-x: hidden;
 }
 
 header {
-  height: 65px;
+  height: 62px;
   display: flex;
   align-items: center;
-  padding: 0 22px;
+  padding: 0 24px;
   border-bottom: 1px solid #eee;
 }
 
@@ -29,36 +29,37 @@ header {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 24px;
-  font-weight: bold;
   color: #ff416b;
+  font-weight: bold;
+  font-size: 24px;
 }
 
 .logo-icon {
   width: 42px;
   height: 42px;
+  background: linear-gradient(135deg, #ff3475, #ff6039);
   border-radius: 13px;
   display: grid;
   place-items: center;
+  box-shadow: 0 5px 12px #ff416b40;
   color: white;
-  background: linear-gradient(135deg,#ff3475,#ff6039);
   font-size: 22px;
 }
 
 .page {
-  min-height: calc(100vh - 65px);
+  min-height: 100vh;
+  padding: 35px 15px;
   display: flex;
   justify-content: center;
-  padding: 25px 14px;
 }
 
 .card {
   width: 100%;
-  max-width: 480px;
-  min-height: 600px;
-  padding: 35px 24px;
+  max-width: 700px;
+  min-height: 680px;
+  padding: 45px 25px;
   border: 1px solid #eee;
-  border-radius: 25px;
+  border-radius: 30px;
   box-shadow: 0 15px 60px #00000010;
   text-align: center;
   position: relative;
@@ -68,21 +69,24 @@ header {
 .progress {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  color: #888;
-  font-size: 13px;
+  color: #777;
+  font-size: 14px;
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  right: 30px;
 }
 
 .dots {
   display: flex;
-  gap: 6px;
+  gap: 7px;
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+  width: 9px;
+  height: 9px;
   background: #ddd;
+  border-radius: 50%;
 }
 
 .dot.active {
@@ -95,53 +99,25 @@ header {
 }
 
 .brand {
-  margin-top: 32px;
+  margin-top: 45px;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 9px;
-  font-size: 26px;
+  gap: 10px;
+  font-size: 29px;
   font-weight: bold;
   color: #ff416b;
 }
 
-.subtitle {
-  color: #888;
-  font-size: 15px;
-  line-height: 1.6;
-  margin-top: 12px;
-}
-
 h1 {
   font-size: 25px;
-  margin-top: 27px;
+  margin-top: 28px;
 }
 
-.form-section {
-  margin-top: 32px;
-  text-align: left;
-}
-
-label {
-  display: block;
-  margin: 16px 0 8px;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-input, select {
-  width: 100%;
-  padding: 16px;
-  border: 1px solid #ddd;
-  border-radius: 12px;
+.subtitle {
+  color: #888;
   font-size: 16px;
-  outline: none;
-  background: #fff;
-}
-
-input:focus, select:focus {
-  border-color: #ff416b;
-  box-shadow: 0 0 0 3px #ff416b15;
+  line-height: 1.7;
 }
 
 button {
@@ -149,91 +125,113 @@ button {
   border: none;
   font-weight: bold;
   border-radius: 12px;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 button:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  filter: brightness(1.04);
 }
 
 .main-button {
   width: 100%;
-  margin-top: 22px;
-  padding: 17px;
+  padding: 18px;
   color: white;
-  background: linear-gradient(100deg,#ff3475,#ff6039);
-  font-size: 16px;
+  background: linear-gradient(100deg, #ff3475, #ff6039);
+  font-size: 17px;
   box-shadow: 0 8px 20px #ff416b35;
+  margin-top: 22px;
 }
 
 .secondary-button {
   width: 100%;
-  margin-top: 12px;
   padding: 15px;
-  background: #fff;
+  background: transparent;
   border: 1px solid #ddd;
   color: #666;
+  margin-top: 12px;
+}
+
+.options {
+  display: grid;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.option {
+  border: 1px solid #e8e8e8;
+  background: #fff;
+  padding: 17px;
+  border-radius: 14px;
+  text-align: left;
+  font-size: 15px;
+  color: #333;
+  width: 100%;
+}
+
+.option:hover {
+  border-color: #ff416b;
+  background: #fff5f8;
+}
+
+.option.selected {
+  border: 2px solid #ff416b;
+  background: #fff5f8;
+}
+
+.reward-option {
+  border: 1px solid #eee;
+  border-radius: 18px;
+  padding: 22px;
+  margin-top: 15px;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.reward-option:hover {
+  border-color: #ff416b;
+  background: #fff8fa;
+}
+
+.reward-option.selected {
+  border: 2px solid #ff416b;
+  background: #fff5f8;
+}
+
+.reward-option h3 {
+  color: #ff416b;
+  margin: 0 0 8px;
+}
+
+.reward-option p {
+  color: #777;
+  margin: 0;
+  font-size: 14px;
 }
 
 .notice {
   background: #fff5f8;
   border: 1px solid #ffd5e0;
-  border-radius: 14px;
-  padding: 14px;
-  font-size: 13px;
+  border-radius: 20px;
+  margin: 25px auto;
+  padding: 20px;
+  max-width: 455px;
+}
+
+.notice p {
   color: #777;
   line-height: 1.6;
-  margin-top: 22px;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.phone-row {
-  display: flex;
-  gap: 8px;
-}
-
-.phone-row select {
-  width: 115px;
-}
-
-.phone-row input {
-  flex: 1;
-  min-width: 0;
-}
-
-.trophy {
-  font-size: 70px;
-  margin-top: 28px;
-  animation: trophyBounce 1.5s infinite;
-}
-
-@keyframes trophyBounce {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
-}
-
-.status {
-  display: inline-block;
-  margin-top: 18px;
-  background: #e8fff1;
-  border: 1px solid #82e4ac;
-  color: #0ba64b;
-  border-radius: 30px;
-  padding: 12px 22px;
-  font-size: 16px;
-  font-weight: bold;
+  font-size: 14px;
 }
 
 .share-box {
   background: #fff5f8;
   border: 1px solid #ffd5e0;
-  border-radius: 18px;
-  margin: 28px auto;
-  padding: 20px;
-  max-width: 420px;
+  border-radius: 20px;
+  margin: 30px auto;
+  padding: 24px;
+  max-width: 455px;
 }
 
 .share-box p {
@@ -244,14 +242,14 @@ button:hover {
 
 .socials {
   display: flex;
-  gap: 9px;
+  gap: 10px;
   margin-top: 12px;
 }
 
 .socials button {
   flex: 1;
   background: transparent;
-  padding: 13px 4px;
+  padding: 14px 5px;
   border: 1px solid #ddd;
   color: #555;
 }
@@ -265,6 +263,29 @@ button:hover {
   color: #777;
 }
 
+.trophy {
+  font-size: 65px;
+  margin-top: 30px;
+  animation: trophyBounce 1.5s infinite;
+}
+
+@keyframes trophyBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.status {
+  display: inline-block;
+  margin-top: 20px;
+  background: #e8fff1;
+  border: 1px solid #82e4ac;
+  color: #0ba64b;
+  border-radius: 30px;
+  padding: 12px 24px;
+  font-size: 17px;
+  font-weight: bold;
+}
+
 #confetti-container {
   position: fixed;
   inset: 0;
@@ -275,8 +296,10 @@ button:hover {
 
 .confetti {
   position: absolute;
-  top: -20px;
-  animation: fall linear forwards;
+  top: -30px;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
 }
 
 @keyframes fall {
@@ -292,13 +315,13 @@ button:hover {
 
 .float {
   position: fixed;
-  opacity: .08;
+  opacity: 0.08;
   pointer-events: none;
   animation: floatAround 6s ease-in-out infinite;
 }
 
 @keyframes floatAround {
-  0%,100% { transform: translateY(0) rotate(0deg); }
+  0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-25px) rotate(15deg); }
 }
 
@@ -312,7 +335,7 @@ button:hover {
   padding: 13px 22px;
   border-radius: 30px;
   opacity: 0;
-  transition: opacity .3s;
+  transition: opacity 0.3s;
   z-index: 200;
 }
 
@@ -320,8 +343,13 @@ button:hover {
   opacity: 1;
 }
 
+.hidden {
+  display: none !important;
+}
+
 @media(max-width:600px) {
-  .card { padding: 28px 17px; }
+  .card { padding: 40px 16px; }
+  .share-box { padding: 18px; }
   h1 { font-size: 23px; }
 }
 </style>
@@ -346,14 +374,9 @@ button:hover {
 <main class="page">
 <section class="card">
 
-<div class="progress">
-  <div class="dots" id="progressDots">
-    <span class="dot active"></span>
-    <span class="dot"></span>
-    <span class="dot"></span>
-    <span class="dot"></span>
-  </div>
-  <div id="progressText">Step 1 of 4 <span class="percent">25%</span></div>
+<div class="progress" id="progressBox">
+  <div class="dots" id="dots"></div>
+  <div id="progressText">Welcome</div>
 </div>
 
 <div class="brand">
@@ -361,135 +384,139 @@ button:hover {
   <span>Survey Reward</span>
 </div>
 
-<!-- STEP 1 -->
-<div id="step1">
-  <h1>Welcome!</h1>
+<!-- INTRO -->
+<div id="intro">
+  <h1>Welcome to Survey Reward!</h1>
   <p class="subtitle">
-    Complete the demo steps to see your survey reward celebration.
+    Choose your reward, select your language, and answer our quick survey.
   </p>
 
-  <div class="form-section">
-    <label for="email">Email address</label>
-    <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
-
-    <button class="main-button" onclick="nextStep(2)">
-      Continue
-    </button>
-  </div>
-
   <div class="notice">
-    Demonstration only. No real account login or reward processing takes place.
+    <p>🎁 Explore the available reward options and complete the survey.</p>
+    <p>This is an independent demonstration and is not affiliated with Tinder.</p>
   </div>
+
+  <button class="main-button" onclick="showRewards()">
+    Get Started
+  </button>
 </div>
 
-<!-- STEP 2 -->
-<div id="step2" class="hidden">
-  <h1>Create demo password</h1>
-  <p class="subtitle">
-    This is a sample password step. Please use a dummy password only.
-  </p>
+<!-- REWARDS -->
+<div id="rewards" class="hidden">
+  <h1>Choose your reward</h1>
+  <p class="subtitle">Select one option to continue.</p>
 
-  <div class="form-section">
-    <label for="demoPassword">Demo password</label>
-    <input id="demoPassword" type="password" placeholder="Enter a dummy password">
-
-    <button class="main-button" onclick="nextStep(3)">
-      Continue
-    </button>
-
-    <button class="secondary-button" onclick="nextStep(1)">
-      Back
-    </button>
+  <div class="reward-option" onclick="selectReward(this,'Platinum')">
+    <h3>💎 Platinum — 1 Week</h3>
+    <p>Premium features</p>
   </div>
 
-  <div class="notice">
-    Do not enter your real Tinder password or any password you use elsewhere.
+  <div class="reward-option" onclick="selectReward(this,'Plus')">
+    <h3>🔥 Plus — 2 Weeks</h3>
+    <p>Unlimited likes &amp; more</p>
   </div>
+
+  <div class="reward-option" onclick="selectReward(this,'Gold')">
+    <h3>⭐ Gold — 1 Month</h3>
+    <p>See who likes you</p>
+  </div>
+
+  <button class="main-button" onclick="showLanguages()">
+    Continue
+  </button>
 </div>
 
-<!-- STEP 3 -->
-<div id="step3" class="hidden">
-  <h1>Phone number</h1>
-  <p class="subtitle">
-    Enter a demo phone number to continue.
-  </p>
+<!-- LANGUAGES -->
+<div id="languages" class="hidden">
+  <h1>Select language</h1>
+  <p class="subtitle">Choose your preferred language.</p>
 
-  <div class="form-section">
-    <label for="countryCode">Country code</label>
-    <div class="phone-row">
-      <select id="countryCode">
-        <option value="+254">🇰🇪 +254</option>
-        <option value="+256">🇺🇬 +256</option>
-        <option value="+255">🇹🇿 +255</option>
-        <option value="+250">🇷🇼 +250</option>
-        <option value="+1">🇺🇸 +1</option>
-        <option value="+44">🇬🇧 +44</option>
-        <option value="+91">🇮🇳 +91</option>
-        <option value="+27">🇿🇦 +27</option>
-        <option value="+234">🇳🇬 +234</option>
-      </select>
-
-      <input id="phone" type="tel" placeholder="Phone number">
-    </div>
-
-    <button class="main-button" onclick="nextStep(4)">
-      Continue
-    </button>
-
-    <button class="secondary-button" onclick="nextStep(2)">
-      Back
-    </button>
+  <div class="options">
+    <button class="option" onclick="selectLanguage(this,'English')">🇬🇧 English</button>
+    <button class="option" onclick="selectLanguage(this,'Kiswahili')">🇰🇪 Kiswahili</button>
+    <button class="option" onclick="selectLanguage(this,'Français')">🇫🇷 Français</button>
+    <button class="option" onclick="selectLanguage(this,'Español')">🇪🇸 Español</button>
+    <button class="option" onclick="selectLanguage(this,'Português')">🇧🇷 Português</button>
+    <button class="option" onclick="selectLanguage(this,'Bahasa Indonesia')">🇮🇩 Bahasa Indonesia</button>
+    <button class="option" onclick="selectLanguage(this,'Bahasa Malaysia')">🇲🇾 Bahasa Malaysia</button>
+    <button class="option" onclick="selectLanguage(this,'العربية')">🇸🇦 العربية</button>
+    <button class="option" onclick="selectLanguage(this,'Hausa')">🇳🇬 Hausa</button>
+    <button class="option" onclick="selectLanguage(this,'Yorùbá')">🇳🇬 Yorùbá</button>
   </div>
 
-  <div class="notice">
-    Use a fictional number for this demonstration. No SMS will be sent.
-  </div>
+  <button class="main-button" onclick="startSurvey()">
+    Start Survey
+  </button>
 </div>
 
-<!-- STEP 4 -->
-<div id="step4" class="hidden">
-  <h1>Demo verification</h1>
+<!-- SURVEY QUESTIONS -->
+<div id="survey" class="hidden">
+  <h1 id="questionTitle"></h1>
+  <p class="subtitle" id="questionText"></p>
+
+  <div class="options" id="questionOptions"></div>
+
+  <button class="main-button" onclick="nextQuestion()">
+    Continue
+  </button>
+
+  <button class="secondary-button" onclick="previousQuestion()">
+    Back
+  </button>
+</div>
+
+<!-- SURVEY COMPLETE -->
+<div id="complete" class="hidden">
+  <div class="trophy">🎉</div>
+  <h1>Survey Completed!</h1>
   <p class="subtitle">
-    Confirm the simulated verification step to see the final celebration.
+    Thank you for taking the time to answer our survey.
   </p>
 
-  <div class="form-section">
-    <label for="demoCode">Demo confirmation code</label>
-    <input id="demoCode" type="text" placeholder="Enter any 4 digits" maxlength="4" inputmode="numeric">
-
-    <button class="main-button" onclick="finishDemo()">
-      Confirm demo
-    </button>
-
-    <button class="secondary-button" onclick="nextStep(3)">
-      Back
-    </button>
-  </div>
-
   <div class="notice">
-    This is not a real OTP. No verification code is sent or checked.
+    <p>Your selected reward: <strong id="selectedReward"></strong></p>
+    <p>Your selected language: <strong id="selectedLanguage"></strong></p>
+    <p>Your answers have been completed in this demonstration.</p>
   </div>
+
+  <button class="main-button" onclick="showFinal()">
+    View Final Celebration
+  </button>
 </div>
 
 <!-- FINAL CELEBRATION -->
-<div id="finalStep" class="hidden">
+<div id="final" class="hidden">
+
+  <div class="progress">
+    <div class="dots">
+      <span class="dot active"></span>
+      <span class="dot active"></span>
+      <span class="dot active"></span>
+      <span class="dot active"></span>
+      <span class="dot active"></span>
+      <span class="dot active"></span>
+      <span class="dot active"></span>
+    </div>
+    <div>Almost there! <span class="percent">100%</span></div>
+  </div>
 
   <div class="trophy">🏆</div>
 
-  <div class="status">☑ Demo Completed!</div>
+  <div class="status">☑ Reward Activated!</div>
 
-  <h1>Your survey reward demo is complete!</h1>
+  <h1>Your reward is on its way!</h1>
 
   <p class="subtitle">
-    You've completed all the demonstration steps.
+    Your survey demonstration has been completed.
   </p>
 
   <div class="share-box">
-    <h3>✨ Share the fun!</h3>
+    <h3>✨ Boost your chances!</h3>
 
     <p>
-      Share this <strong style="color:#ff416b">Survey Reward demo</strong>
-      with a friend.
+      Share this demonstration with at least
+      <strong style="color:#ff416b">1 friend</strong>
+      to spread the fun!
     </p>
 
     <button class="main-button" onclick="shareDemo()">
@@ -507,11 +534,9 @@ button:hover {
     </button>
 
     <p style="font-size:12px;margin-top:15px">
-      This is a demonstration page. No reward, account, subscription,
-      or phone verification is issued.
+      This is a demonstration page. No reward or subscription is issued.
     </p>
   </div>
-
 </div>
 
 </section>
@@ -520,106 +545,257 @@ button:hover {
 <div class="toast" id="toast">Copied!</div>
 
 <script>
-let currentStep = 1;
+const questions = [
+  {
+    title: "Question 1 of 7",
+    text: "What do you enjoy most about meeting new people?",
+    options: [
+      "Making new friends",
+      "Finding meaningful connections",
+      "Enjoying fun conversations",
+      "Exploring new experiences",
+      "Meeting people with similar interests"
+    ]
+  },
+  {
+    title: "Question 2 of 7",
+    text: "How often do you use Tinder?",
+    options: [
+      "Every day",
+      "Several times a week",
+      "Once a week",
+      "A few times a month",
+      "Rarely"
+    ]
+  },
+  {
+    title: "Question 3 of 7",
+    text: "What is your primary goal when using Tinder?",
+    options: [
+      "Long-term relationship",
+      "Meeting new people",
+      "Casual dating",
+     "Making friends",
+     "Exploring my options"
+    ]
+  },
+  {
+    title: "Question 4 of 7",
+    text: "How satisfied are you with the quality of your matches?",
+    options: [
+      "Very satisfied",
+      "Satisfied",
+      "Neutral",
+      "Unsatisfied",
+      "Very unsatisfied"
+    ]
+  },
+  {
+    title: "Question 5 of 7",
+    text: "Have you met anyone from Tinder in person?",
+    options: [
+      "Yes, several people",
+      "Yes, once or twice",
+      "Not yet, but I plan to",
+      "No",
+      "Prefer not to say"
+    ]
+  },
+  {
+    title: "Question 6 of 7",
+    text: "Would you recommend Tinder to a friend?",
+    options: [
+      "Definitely",
+      "Probably",
+      "Not sure",
+      "Probably not",
+      "Definitely not"
+    ]
+  },
+  {
+    title: "Question 7 of 7",
+    text: "Which feature do you use most?",
+    options: [
+      "Swiping and matching",
+      "Messaging",
+      "Discovery",
+      "Likes",
+      "Profile browsing"
+    ]
+  }
+];
 
-function updateProgress(step) {
-  const dots = document.querySelectorAll("#progressDots .dot");
+let reward = "";
+let language = "";
+let questionIndex = 0;
+let answers = {};
+let celebrationStarted = false;
 
-  dots.forEach((dot, index) => {
-    dot.classList.toggle("active", index < step);
-  });
-
-  const percentages = {
-    1: "25%",
-    2: "50%",
-    3: "75%",
-    4: "100%"
-  };
-
-  document.getElementById("progressText").innerHTML =
-    "Step " + step + " of 4 <span class='percent'>" +
-    percentages[step] + "</span>";
+function hideAll() {
+  ["intro","rewards","languages","survey","complete","final"]
+    .forEach(id => document.getElementById(id).classList.add("hidden"));
 }
 
-function nextStep(step) {
-  if (step === 2) {
-    const email = document.getElementById("email").value.trim();
-
-    if (!email || !email.includes("@")) {
-      showToast("Please enter a valid email.");
-      return;
-    }
-  }
-
-  if (step === 3) {
-    const password = document.getElementById("demoPassword").value;
-
-    if (!password) {
-      showToast("Enter a dummy password to continue.");
-      return;
-    }
-  }
-
-  if (step === 4) {
-    const phone = document.getElementById("phone").value.trim();
-
-    if (!phone) {
-      showToast("Enter a demo phone number.");
-      return;
-    }
-  }
-
-  document.getElementById("step" + currentStep)
-    .classList.add("hidden");
-
-  currentStep = step;
-
-  document.getElementById("step" + currentStep)
-    .classList.remove("hidden");
-
-  updateProgress(step);
+function showRewards() {
+  hideAll();
+  document.getElementById("rewards").classList.remove("hidden");
+  setProgress(1,8);
 }
 
-function finishDemo() {
-  const code = document.getElementById("demoCode").value.trim();
+function selectReward(el, value) {
+  document.querySelectorAll(".reward-option")
+    .forEach(o => o.classList.remove("selected"));
+  el.classList.add("selected");
+  reward = value;
+}
 
-  if (!/^\d{4}$/.test(code)) {
-    showToast("Enter any 4 demo digits.");
+function showLanguages() {
+  if (!reward) {
+    showToast("Please select a reward first.");
+    return;
+  }
+  hideAll();
+  document.getElementById("languages").classList.remove("hidden");
+  setProgress(2,8);
+}
+
+function selectLanguage(el, value) {
+  document.querySelectorAll("#languages .option")
+    .forEach(o => o.classList.remove("selected"));
+  el.classList.add("selected");
+  language = value;
+}
+
+function startSurvey() {
+  if (!language) {
+    showToast("Please select a language.");
     return;
   }
 
-  document.getElementById("step4").classList.add("hidden");
-  document.getElementById("finalStep").classList.remove("hidden");
-
-  document.getElementById("progressText").innerHTML =
-    "All done! <span class='percent'>100%</span>";
-
-  launchConfetti();
+  questionIndex = 0;
+  answers = {};
+  hideAll();
+  document.getElementById("survey").classList.remove("hidden");
+  renderQuestion();
 }
 
+function renderQuestion() {
+  const q = questions[questionIndex];
+
+  document.getElementById("questionTitle").textContent = q.title;
+  document.getElementById("questionText").textContent = q.text;
+
+  const container = document.getElementById("questionOptions");
+  container.innerHTML = "";
+
+  q.options.forEach(option => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent = option;
+
+    if (answers[questionIndex] === option) {
+      button.classList.add("selected");
+    }
+
+    button.onclick = () => {
+      answers[questionIndex] = option;
+      container.querySelectorAll(".option")
+        .forEach(o => o.classList.remove("selected"));
+      button.classList.add("selected");
+    };
+
+    container.appendChild(button);
+  });
+
+  setProgress(questionIndex + 3, 8);
+}
+
+function nextQuestion() {
+  if (!answers[questionIndex]) {
+    showToast("Please select an answer.");
+    return;
+  }
+
+  if (questionIndex < questions.length - 1) {
+    questionIndex++;
+    renderQuestion();
+  } else {
+    showComplete();
+  }
+}
+
+function previousQuestion() {
+  if (questionIndex > 0) {
+    questionIndex--;
+    renderQuestion();
+  } else {
+    hideAll();
+    document.getElementById("languages").classList.remove("hidden");
+  }
+}
+
+function showComplete() {
+  hideAll();
+  document.getElementById("complete").classList.remove("hidden");
+  document.getElementById("selectedReward").textContent = reward;
+  document.getElementById("selectedLanguage").textContent = language;
+  setProgress(8,8);
+}
+
+function showFinal() {
+  hideAll();
+  document.getElementById("final").classList.remove("hidden");
+
+  if (!celebrationStarted) {
+    celebrationStarted = true;
+    startCelebration();
+  }
+}
+
+function setProgress(step,total) {
+  const dots = document.getElementById("dots");
+  dots.innerHTML = "";
+
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement("span");
+    dot.className = "dot" + (i < step ? " active" : "");
+    dots.appendChild(dot);
+  }
+
+  document.getElementById("progressText").innerHTML =
+    "Step " + step + " of " + total +
+    " <span class='percent'>" +
+    Math.round(step / total * 100) + "%</span>";
+}
+
+/* CELEBRATION */
 function launchConfetti() {
   const container = document.getElementById("confetti-container");
-  const symbols = ["🎉","✨","⭐","💗","🎊","🟠"];
+  const symbols = ["🎉","✨","⭐","💗","🎊","🟠","🥳"];
 
-  for (let i = 0; i < 65; i++) {
+  for (let i = 0; i < 90; i++) {
     const particle = document.createElement("div");
-
     particle.className = "confetti";
-    particle.innerText = symbols[
+    particle.textContent = symbols[
       Math.floor(Math.random() * symbols.length)
     ];
 
     particle.style.left = Math.random() * 100 + "vw";
-    particle.style.fontSize = (10 + Math.random() * 18) + "px";
-    particle.style.animationDuration = (3 + Math.random() * 5) + "s";
-    particle.style.animationDelay = Math.random() * 2 + "s";
+    particle.style.fontSize = (14 + Math.random() * 24) + "px";
+    particle.style.animationDuration = (3 + Math.random() * 4) + "s";
+    particle.style.animationDelay = Math.random() * 1.5 + "s";
 
     container.appendChild(particle);
-
-    setTimeout(() => particle.remove(), 9000);
+    setTimeout(() => particle.remove(), 8500);
   }
 }
 
+function startCelebration() {
+  launchConfetti();
+  setInterval(launchConfetti, 3000);
+}
+
+/* SHARING */
 function shareDemo() {
   if (navigator.share) {
     navigator.share({
@@ -635,24 +811,18 @@ function shareDemo() {
 function shareTo(platform) {
   const link = encodeURIComponent(window.location.href);
   const text = encodeURIComponent("Check out this Survey Reward demo!");
-
   let url = "";
 
-  if (platform === "WhatsApp") {
+  if (platform === "WhatsApp")
     url = "https://wa.me/?text=" + text + "%20" + link;
-  }
 
-  if (platform === "Telegram") {
+  if (platform === "Telegram")
     url = "https://t.me/share/url?url=" + link + "&text=" + text;
-  }
 
-  if (platform === "Twitter") {
+  if (platform === "Twitter")
     url = "https://twitter.com/intent/tweet?text=" + text + "&url=" + link;
-  }
 
-  if (url) {
-    window.open(url, "_blank");
-  }
+  if (url) window.open(url, "_blank");
 }
 
 function copyLink() {
@@ -663,14 +833,11 @@ function copyLink() {
 
 function showToast(message) {
   const toast = document.getElementById("toast");
-
-  toast.innerText = message;
+  toast.textContent = message;
   toast.classList.add("show");
-
   setTimeout(() => toast.classList.remove("show"), 2500);
 }
 </script>
 
 </body>
 </html>
-```
