@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reward Activated</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff;
+  color: #202020;
+  overflow-x: hidden;
+}
+
+header {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ff416b;
+  font-weight: bold;
+  font-size: 24px;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, #ff3475, #ff6039);
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 12px #ff416b40;
+  color: white;
+  font-size: 22px;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 45px 15px;
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 700px;
+  min-height: 700px;
+  padding: 45px 25px;
+  border: 1px solid #eee;
+  border-radius: 30px;
+  box-shadow: 0 15px 60px #00000010;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress {
+  display: flex;
+  justify-content: space-between;
+  color: #777;
+  font-size: 14px;
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  right: 30px;
+}
+
+.dots {
+  display: flex;
+  gap: 7px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  background: #ff416b;
+  border-radius: 50%;
+}
+
+.percent {
+  color: #ff416b;
+  font-weight: bold;
+}
+
+.brand {
+  margin-top: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 29px;
+  font-weight: bold;
+  color: #ff416b;
+}
+
+.trophy {
+  font-size: 65px;
+  margin-top: 30px;
+  animation: trophyBounce 1.5s infinite;
+}
+
+@keyframes trophyBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.status {
+  display: inline-block;
+  margin-top: 20px;
+  background: #e8fff1;
+  border: 1px solid #82e4ac;
+  color: #0ba64b;
+  border-radius: 30px;
+  padding: 12px 24px;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 25px;
+  margin-top: 28px;
+}
+
+.subtitle {
+  color: #888;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.share-box {
+  background: #fff5f8;
+  border: 1px solid #ffd5e0;
+  border-radius: 20px;
+  margin: 30px auto;
+  padding: 24px;
+  max-width: 455px;
+}
+
+.share-box h3 {
+  font-size: 16px;
+}
+
+.share-box p {
+  color: #777;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-weight: bold;
+  border-radius: 12px;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+.main-button {
+  width: 100%;
+  padding: 18px;
+  color: white;
+  background: linear-gradient(100deg, #ff3475, #ff6039);
+  font-size: 17px;
+  box-shadow: 0 8px 20px #ff416b35;
+}
+
+.socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.socials button {
+  flex: 1;
+  background: transparent;
+  padding: 14px 5px;
+  border: 1px solid #ddd;
+  color: #555;
+}
+
+.copy-button {
+  margin-top: 12px;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  background: transparent;
+  color: #777;
+}
+
+#confetti-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.confetti {
+  position: absolute;
+  top: -20px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.float {
+  position: fixed;
+  opacity: 0.08;
+  pointer-events: none;
+  animation: floatAround 6s ease-in-out infinite;
+}
+
+@keyframes floatAround {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-25px) rotate(15deg); }
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #222;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 30px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 200;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+@media(max-width: 600px) {
+  .card {
+    padding: 40px 16px;
+  }
+  .share-box {
+    padding: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🌍</div>
+    <span>Reward Demo</span>
+  </div>
+</header>
+
+<div id="confetti-container"></div>
+
+<div class="float" style="top:14%;left:8%;font-size:40px">💗</div>
+<div class="float" style="top:20%;right:8%;font-size:45px">✨</div>
+<div class="float" style="top:52%;left:14%;font-size:35px">⭐</div>
+<div class="float" style="top:55%;right:10%;font-size:38px">🎉</div>
+
+<main class="page">
+  <section class="card">
+
+    <div class="progress">
+      <div class="dots">
+        <span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <div>Almost there! <span class="percent">100%</span></div>
+    </div>
+
+    <div class="brand">
+      <div class="logo-icon">🎉</div>
+      <span>Reward Demo</span>
+    </div>
+
+    <div class="trophy">🏆</div>
+
+    <div class="status">☑ Reward Activated!</div>
+
+    <h1>Your reward is on its way!</h1>
+
+    <p class="subtitle">
+      Your demo reward has been confirmed.
+    </p>
+
+    <div class="share-box">
+      <h3>✨ Boost your chances!</h3>
+
+      <p>
+        Share this demo with at least
+        <strong style="color:#ff416b">1 friend</strong>
+        to spread the fun!
+      </p>
+
+      <button class="main-button" onclick="shareDemo()">
+        💌 Share with a friend
+      </button>
+
+      <div class="socials">
+        <button onclick="shareTo('WhatsApp')">🟢 WhatsApp</button>
+        <button onclick="shareTo('Telegram')">✈️ Telegram</button>
+        <button onclick="shareTo('Twitter')">🐦 Twitter</button>
+      </div>
+
+      <button class="copy-button" onclick="copyLink()">
+        🔗 Copy demo link
+      </button>
+
+      <p style="font-size:12px;margin-top:15px">
+        This is a demonstration page. No reward or subscription is issued.
+      </p>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+// Celebration particles
+function launchConfetti() {
+  const container = document.getElementById("confetti-container");
+  const symbols = ["🎉", "✨", "⭐", "💗", "🎊", "🟠"];
+
+  for (let i = 0; i < 65; i++) {
+    const particle = document.createElement("div");
+    particle.className = "confetti";
+    particle.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+
+    particle.style.left = Math.random() * 100 + "vw";
+    particle.style.fontSize = (10 + Math.random() * 18) + "px";
+    particle.style.animationDuration = (3 + Math.random() * 5) + "s";
+    particle.style.animationDelay = Math.random() * 3 + "s";
+
+    container.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 9000);
+  }
+}
+
+// Run celebration when the page opens
+launchConfetti();
+
+// Repeat a small celebration
+setInterval(launchConfetti, 7000);
+
+// Sharing
+function shareDemo() {
+  if (navigator.share) {
+    navigator.share({
+      title: "Reward Demo",
+      text: "Check out this reward demo!",
+      url: window.location.href
+    }).catch(() => {});
+  } else {
+    copyLink();
+  }
+}
+
+function shareTo(platform) {
+  showToast(platform + " sharing demo clicked");
+}
+
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href)
+    .then(() => showToast("Demo link copied!"))
+    .catch(() => showToast("Unable to copy link"));
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.innerText = message;
+  toast.classList.add("show");
+
+  setTimeout(() => toast.classList.remove("show"), 2500);
+}
+</script>
+
+</body>
+</html>
