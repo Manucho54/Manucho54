@@ -7,198 +7,282 @@
 <title>Tinder Survey Reward</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
+* { box-sizing:border-box; font-family:Arial,sans-serif; }
 
 body {
-  margin: 0;
-  background: #ffe0ed;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+  margin:0;
+  min-height:100vh;
+  padding:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd4e5,#ffedf4,#ffc2dc);
 }
 
 .container {
-  width: 100%;
-  max-width: 430px;
-  background: #fffafd;
-  border-radius: 22px;
-  padding: 30px 24px;
-  box-shadow: 0 8px 30px rgba(255, 20, 147, 0.12);
-  text-align: center;
+  width:100%;
+  max-width:460px;
+  background:white;
+  border-radius:26px;
+  padding:26px 22px;
+  box-shadow:0 15px 45px rgba(220,40,110,.15);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
 }
 
 .logo {
-  color: #ff1493;
-  font-size: 29px;
-  font-weight: bold;
-  margin-bottom: 8px;
+  color:#ff2780;
+  font-size:27px;
+  font-weight:800;
 }
 
-h2 { color: #222; }
-
-p {
-  color: #666;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-input[type="email"],
-input[type="tel"],
-select {
-  width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  border: 1px solid #f1c6d9;
-  border-radius: 12px;
-  font-size: 15px;
-  outline: none;
-}
-
-input:focus, select:focus {
-  border-color: #ff1493;
-}
-
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 16px;
-  background: linear-gradient(90deg, #ff1493, #ff69b4);
-  color: white;
-  border: none;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover { opacity: 0.92; }
-
-.secondary {
-  background: #f7e5ed;
-  color: #444;
-}
-
-.step { display: none; }
-.step.active { display: block; }
+.subtitle { color:#888; font-size:13px; }
 
 .progress {
-  width: 100%;
-  height: 6px;
-  background: #f5dce8;
-  border-radius: 10px;
-  margin: 20px 0;
-  overflow: hidden;
+  height:7px;
+  background:#ffe4ef;
+  border-radius:20px;
+  margin:22px 0;
+  overflow:hidden;
 }
 
-.progress-bar {
-  width: 0%;
-  height: 100%;
-  background: #ff1493;
-  transition: width 0.3s;
+.bar {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#ff2780,#ff8dbb);
+  transition:.4s;
 }
+
+.step { display:none; }
+.step.active { display:block; animation:fade .35s ease; }
+
+@keyframes fade {
+  from {opacity:0; transform:translateY(10px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+h2 { color:#333; }
+p { color:#777; font-size:14px; line-height:1.6; }
 
 .question {
-  margin: 12px 0;
-  padding: 14px;
-  text-align: left;
-  border: 1px solid #f5dce8;
-  border-radius: 12px;
+  background:#fff8fb;
+  border:1px solid #ffe1ed;
+  border-radius:16px;
+  padding:15px;
+  text-align:left;
+  margin:13px 0;
+}
+
+.question strong {
+  display:block;
+  color:#444;
+  font-size:14px;
+  margin-bottom:10px;
 }
 
 .question label {
-  display: block;
-  margin: 10px 0;
-  color: #444;
+  display:block;
+  padding:8px 4px;
+  color:#555;
+  cursor:pointer;
 }
 
-.question input[type="radio"] {
-  accent-color: #ff1493;
+input[type="radio"] { accent-color:#ff2780; }
+
+input[type="email"],
+input[type="tel"],
+input[type="text"],
+select {
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border:1px solid #f3cddd;
+  border-radius:13px;
+  font-size:15px;
+  background:#fff;
+  outline:none;
 }
 
-.reward { font-size: 65px; margin: 15px 0; }
+input:focus,select:focus { border-color:#ff2780; }
+
+button {
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:14px;
+  margin-top:14px;
+  background:linear-gradient(100deg,#ff2780,#ff659f);
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover { opacity:.92; }
+
+.back {
+  background:#fff0f6;
+  color:#555;
+}
+
+.heart { font-size:50px; }
+
 .notice {
-  background: #fff0f6;
-  padding: 12px;
-  border-radius: 12px;
-  font-size: 12px;
-  color: #777;
-  margin-top: 18px;
+  background:#fff5f9;
+  color:#999;
+  font-size:11px;
+  padding:12px;
+  border-radius:12px;
+  margin-top:20px;
 }
 
-.success { color: #269b65; font-weight: bold; }
+/* Celebration */
+#celebration {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ff4f93,#ff9ec8,#ffd2e5);
+  z-index:10;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:25px;
+  overflow:hidden;
+}
+
+.celebrate-box {
+  position:relative;
+  z-index:2;
+  background:white;
+  padding:35px 25px;
+  border-radius:28px;
+  max-width:400px;
+  width:100%;
+  box-shadow:0 20px 60px rgba(180,20,80,.2);
+  animation:pop .6s ease;
+}
+
+@keyframes pop {
+  0% {transform:scale(.5); opacity:0;}
+  70% {transform:scale(1.08);}
+  100% {transform:scale(1); opacity:1;}
+}
+
+.blast {
+  position:absolute;
+  top:-20px;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+.confetti {
+  position:absolute;
+  top:-20px;
+  width:10px;
+  height:14px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall {
+  to { transform:translateY(110vh) rotate(900deg); }
+}
+
+.float {
+  position:absolute;
+  bottom:-40px;
+  animation:floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+  to { transform:translateY(-110vh) rotate(30deg); opacity:0; }
+}
+
+.final-heart {
+  font-size:75px;
+  animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  to { transform:scale(1.15); }
+}
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="container" id="surveyCard">
 
   <div class="logo">♥ Tinder Survey Reward</div>
+  <p class="subtitle">We'd love to hear what you think!</p>
 
-  <div class="progress">
-    <div class="progress-bar" id="progressBar"></div>
-  </div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
 
-  <!-- STEP 1: SURVEY -->
-  <div class="step active" id="step1">
-    <h2>Welcome!</h2>
-    <p>Complete the survey to continue.</p>
+  <!-- PAGE 1: QUESTIONS -->
+  <div class="step active" id="s1">
+    <h2>Let's Get Started ✨</h2>
 
     <div class="question">
       <strong>1. How often do you use dating apps?</strong>
       <label><input type="radio" name="q1" value="Daily"> Daily</label>
-      <label><input type="radio" name="q1" value="Weekly"> Weekly</label>
+      <label><input type="radio" name="q1" value="Few times a week"> A few times a week</label>
+      <label><input type="radio" name="q1" value="Occasionally"> Occasionally</label>
       <label><input type="radio" name="q1" value="Rarely"> Rarely</label>
     </div>
 
     <div class="question">
-      <strong>2. What feature do you enjoy most?</strong>
-      <label><input type="radio" name="q2" value="Matching"> Matching</label>
-      <label><input type="radio" name="q2" value="Messaging"> Messaging</label>
-      <label><input type="radio" name="q2" value="Discovery"> Discovering people</label>
+      <strong>2. What do you enjoy most?</strong>
+      <label><input type="radio" name="q2" value="Matching"> Matching with people</label>
+      <label><input type="radio" name="q2" value="Conversations"> Conversations</label>
+      <label><input type="radio" name="q2" value="Discovery"> Discovering new people</label>
+      <label><input type="radio" name="q2" value="Experience"> Overall experience</label>
     </div>
 
     <div class="question">
-      <strong>3. Would you recommend the app to a friend?</strong>
-      <label><input type="radio" name="q3" value="Yes"> Yes</label>
-      <label><input type="radio" name="q3" value="Maybe"> Maybe</label>
-      <label><input type="radio" name="q3" value="No"> No</label>
+      <strong>3. What matters most when meeting someone?</strong>
+      <label><input type="radio" name="q3" value="Honesty"> Honesty</label>
+      <label><input type="radio" name="q3" value="Humor"> Sense of humor</label>
+      <label><input type="radio" name="q3" value="Interests"> Shared interests</label>
+      <label><input type="radio" name="q3" value="Communication"> Communication</label>
     </div>
 
-    <button onclick="finishSurvey()">Complete Survey</button>
+    <div class="question">
+      <strong>4. Would you recommend a dating app to a friend?</strong>
+      <label><input type="radio" name="q4" value="Yes"> Definitely</label>
+      <label><input type="radio" name="q4" value="Maybe"> Maybe</label>
+      <label><input type="radio" name="q4" value="No"> No</label>
+    </div>
+
+    <div class="question">
+      <strong>5. How would you rate your overall experience?</strong>
+      <label><input type="radio" name="q5" value="Excellent"> Excellent</label>
+      <label><input type="radio" name="q5" value="Good"> Good</label>
+      <label><input type="radio" name="q5" value="Average"> Average</label>
+      <label><input type="radio" name="q5" value="Poor"> Poor</label>
+    </div>
+
+    <button onclick="surveyNext()">Submit Answers ♥</button>
   </div>
 
-  <!-- STEP 2: EMAIL -->
-  <div class="step" id="step2">
-    <h2>Email Details</h2>
+  <!-- PAGE 2: EMAIL -->
+  <div class="step" id="s2">
+    <div class="heart">💌</div>
+    <h2>Email Address</h2>
     <p>Enter your email address to continue.</p>
-
     <input type="email" id="email" placeholder="Email address">
-
-    <button onclick="continueEmail()">Continue</button>
-    <button class="secondary" onclick="goTo(1)">Back</button>
+    <button onclick="emailNext()">Continue</button>
+    <button class="back" onclick="go(1)">Back</button>
   </div>
 
-  <!-- STEP 3: EMAIL CONTINUATION -->
-  <div class="step" id="step3">
-    <h2>Email Complete</h2>
-    <p>Continue to the next step.</p>
-
-    <button onclick="goTo(4)">Continue</button>
-    <button class="secondary" onclick="goTo(2)">Back</button>
-  </div>
-
-  <!-- STEP 4: PHONE -->
-  <div class="step" id="step4">
+  <!-- PAGE 3: PHONE -->
+  <div class="step" id="s3">
+    <div class="heart">📱</div>
     <h2>Phone Details</h2>
-    <p>Select your country and enter your phone number.</p>
+    <p>Choose your country and enter your phone number.</p>
 
-    <select id="countryCode">
+    <select id="country">
       <option value="+254">Kenya (+254)</option>
       <option value="+256">Uganda (+256)</option>
       <option value="+255">Tanzania (+255)</option>
@@ -212,96 +296,108 @@ button:hover { opacity: 0.92; }
     </select>
 
     <input type="tel" id="phone" placeholder="Phone number">
-
-    <button onclick="continuePhone()">Continue</button>
-    <button class="secondary" onclick="goTo(3)">Back</button>
+    <button onclick="phoneNext()">Continue ♥</button>
+    <button class="back" onclick="go(2)">Back</button>
   </div>
 
-  <!-- STEP 5: CELEBRATION -->
-  <div class="step" id="step5">
-    <div class="reward">🎉</div>
-    <h2>Survey Completed!</h2>
-    <p>Thank you for taking the time to complete the survey.</p>
-
-    <h2>Congratulations!</h2>
-    <p>You've reached the end of the survey.</p>
-
-    <button onclick="goTo(6)">Continue</button>
-  </div>
-
-  <!-- STEP 6: FINAL CONFIRMATION -->
-  <div class="step" id="step6">
-    <div class="reward">💝</div>
-    <h2>Reward Confirmed!</h2>
-
-    <p class="success">Survey completion confirmed.</p>
-    <p>Thank you for participating!</p>
-
-    <button onclick="restart()">Finish</button>
+  <!-- PAGE 4: REVIEW -->
+  <div class="step" id="s4">
+    <div class="heart">🌸</div>
+    <h2>All Done!</h2>
+    <p>Thank you for sharing your answers and completing the survey.</p>
+    <button onclick="celebrate()">Finish Survey</button>
+    <button class="back" onclick="go(3)">Back</button>
   </div>
 
   <div class="notice">
-    This survey is independently operated and is not affiliated with or endorsed by Tinder.
+    Independent survey. Not affiliated with or endorsed by Tinder.
   </div>
+</div>
 
+<!-- FINAL CELEBRATION -->
+<div id="celebration">
+  <div class="blast" id="blast"></div>
+
+  <div class="celebrate-box">
+    <div class="final-heart">💖</div>
+    <h1 style="color:#ff2780">Congratulations!</h1>
+    <h2>Survey Completed!</h2>
+    <p>Thank you for participating and sharing your thoughts.</p>
+    <h2 style="color:#ff2780">🎉 Reward Confirmed! 🎉</h2>
+    <p>Wishing you a wonderful day ahead!</p>
+    <button onclick="location.reload()">Finish</button>
+  </div>
 </div>
 
 <script>
-function goTo(step) {
-  document.querySelectorAll(".step").forEach(function(el) {
-    el.classList.remove("active");
-  });
-
-  document.getElementById("step" + step).classList.add("active");
-
-  let progress = ((step - 1) / 5) * 100;
-  document.getElementById("progressBar").style.width = progress + "%";
-
-  window.scrollTo(0, 0);
+function go(n) {
+  document.querySelectorAll(".step").forEach(x => x.classList.remove("active"));
+  document.getElementById("s"+n).classList.add("active");
+  document.getElementById("bar").style.width = ((n-1)/3*100)+"%";
+  window.scrollTo(0,0);
 }
 
-function finishSurvey() {
-  if (!document.querySelector('input[name="q1"]:checked') ||
-      !document.querySelector('input[name="q2"]:checked') ||
-      !document.querySelector('input[name="q3"]:checked')) {
-    alert("Please answer all survey questions first.");
-    return;
+function surveyNext() {
+  for(let i=1;i<=5;i++) {
+    if(!document.querySelector('input[name="q'+i+'"]:checked')) {
+      alert("Please answer all questions before continuing.");
+      return;
+    }
   }
-
-  goTo(2);
+  go(2);
 }
 
-function continueEmail() {
-  let email = document.getElementById("email").value.trim();
-
-  if (!email || !email.includes("@") || !email.includes(".")) {
+function emailNext() {
+  const e = document.getElementById("email").value.trim();
+  if(!e || !e.includes("@") || !e.includes(".")) {
     alert("Please enter a valid email address.");
     return;
   }
-
-  goTo(3);
+  go(3);
 }
 
-function continuePhone() {
-  let phone = document.getElementById("phone").value.trim();
-
-  if (phone.length < 7) {
+function phoneNext() {
+  const p = document.getElementById("phone").value.trim();
+  if(p.replace(/\D/g,"").length < 7) {
     alert("Please enter a valid phone number.");
     return;
   }
-
-  goTo(5);
+  go(4);
 }
 
-function restart() {
-  document.querySelectorAll('input[type="radio"]').forEach(function(el) {
-    el.checked = false;
-  });
+function celebrate() {
+  document.getElementById("celebration").style.display="flex";
+  launchConfetti();
+  floatingHearts();
+}
 
-  document.getElementById("email").value = "";
-  document.getElementById("phone").value = "";
+function launchConfetti() {
+  const area = document.getElementById("blast");
+  const symbols = ["💖","✨","🎉","🌸","💕","⭐"];
 
-  goTo(1);
+  for(let i=0;i<100;i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+    c.style.left = Math.random()*100+"%";
+    c.style.animationDuration = (2+Math.random()*4)+"s";
+    c.style.fontSize = (12+Math.random()*20)+"px";
+    area.appendChild(c);
+  }
+}
+
+function floatingHearts() {
+  const area = document.getElementById("blast");
+
+  for(let i=0;i<25;i++) {
+    const h = document.createElement("div");
+    h.className = "float";
+    h.innerHTML = ["💗","💕","💖","💘"][Math.floor(Math.random()*4)];
+    h.style.left = Math.random()*100+"%";
+    h.style.animationDuration = (3+Math.random()*4)+"s";
+    h.style.fontSize = (20+Math.random()*25)+"px";
+    area.appendChild(h);
+  }
 }
 </script>
 
