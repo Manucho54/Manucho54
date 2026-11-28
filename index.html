@@ -276,7 +276,7 @@ button:hover {
 <header>
   <div class="logo">
     <div class="logo-icon">🌍</div>
-    <span>Reward Demo</span>
+    <span>Reward confirmed</span>
   </div>
 </header>
 
@@ -302,7 +302,7 @@ button:hover {
 
     <div class="brand">
       <div class="logo-icon">🎉</div>
-      <span>Reward Demo</span>
+      <span>Reward confirmed</span>
     </div>
 
     <div class="trophy">🏆</div>
@@ -312,19 +312,19 @@ button:hover {
     <h1>Your reward is on its way!</h1>
 
     <p class="subtitle">
-      Your demo reward has been confirmed.
+      Your reward has been confirmed.
     </p>
 
     <div class="share-box">
       <h3>✨ Boost your chances!</h3>
 
       <p>
-        Share this demo with at least
+        Share this survey with at least
         <strong style="color:#ff416b">1 friend</strong>
         to spread the fun!
       </p>
 
-      <button class="main-button" onclick="shareDemo()">
+      <button class="main-button" onclick="shareSurvey()">
         💌 Share with a friend
       </button>
 
@@ -335,7 +335,7 @@ button:hover {
       </div>
 
       <button class="copy-button" onclick="copyLink()">
-        🔗 Copy demo link
+        🔗 Copy survey link
       </button>
 
       <p style="font-size:12px;margin-top:15px">
@@ -376,11 +376,11 @@ launchConfetti();
 setInterval(launchConfetti, 7000);
 
 // Sharing
-function shareDemo() {
+function shareSurvey() {
   if (navigator.share) {
     navigator.share({
-      title: "Reward Demo",
-      text: "Check out this reward demo!",
+      title: "Tinder Reward",
+      text: "Check out this reward Survey!",
       url: window.location.href
     }).catch(() => {});
   } else {
@@ -389,12 +389,12 @@ function shareDemo() {
 }
 
 function shareTo(platform) {
-  showToast(platform + " sharing demo clicked");
+  showToast(platform + " sharing survey clicked");
 }
 
 function copyLink() {
   navigator.clipboard.writeText(window.location.href)
-    .then(() => showToast("Demo link copied!"))
+    .then(() => showToast("Survey link copied!"))
     .catch(() => showToast("Unable to copy link"));
 }
 
