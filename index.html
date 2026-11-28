@@ -5,839 +5,655 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Survey Reward</title>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #fff;
-  color: #202020;
-  overflow-x: hidden;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:linear-gradient(135deg,#fff5fb,#f4f0ff,#fff9e8);
+  color:#242136;
+  min-height:100vh;
+  overflow-x:hidden;
 }
-
-header {
-  height: 62px;
-  display: flex;
-  align-items: center;
-  padding: 0 24px;
-  border-bottom: 1px solid #eee;
+.container{
+  width:min(92%,480px);
+  margin:35px auto;
+  background:#fff;
+  padding:26px;
+  border-radius:24px;
+  box-shadow:0 15px 45px rgba(66,40,90,.12);
+  position:relative;
+  z-index:2;
 }
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #ff416b;
-  font-weight: bold;
-  font-size: 24px;
+.logo{
+  text-align:center;
+  font-size:29px;
+  font-weight:900;
+  color:#8246d8;
+  margin-bottom:8px;
 }
-
-.logo-icon {
-  width: 42px;
-  height: 42px;
-  background: linear-gradient(135deg, #ff3475, #ff6039);
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 5px 12px #ff416b40;
-  color: white;
-  font-size: 22px;
+.subtitle{
+  text-align:center;
+  color:#777;
+  margin-bottom:24px;
+  font-size:14px;
 }
-
-.page {
-  min-height: 100vh;
-  padding: 35px 15px;
-  display: flex;
-  justify-content: center;
+.progress-wrap{
+  height:8px;
+  background:#eee;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:24px;
 }
-
-.card {
-  width: 100%;
-  max-width: 700px;
-  min-height: 680px;
-  padding: 45px 25px;
-  border: 1px solid #eee;
-  border-radius: 30px;
-  box-shadow: 0 15px 60px #00000010;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+.progress{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#b16cff,#7740dc);
+  transition:width .4s;
 }
-
-.progress {
-  display: flex;
-  justify-content: space-between;
-  color: #777;
-  font-size: 14px;
-  position: absolute;
-  top: 20px;
-  left: 30px;
-  right: 30px;
+.page{display:none}
+.page.active{display:block}
+h2{font-size:22px;margin:0 0 15px}
+p{line-height:1.55}
+label.option{
+  display:block;
+  border:1.5px solid #e7dff4;
+  border-radius:13px;
+  padding:14px;
+  margin:10px 0;
+  cursor:pointer;
+  transition:.2s;
 }
-
-.dots {
-  display: flex;
-  gap: 7px;
+label.option:hover{
+  background:#faf5ff;
+  border-color:#9c65e9;
 }
-
-.dot {
-  width: 9px;
-  height: 9px;
-  background: #ddd;
-  border-radius: 50%;
+label.option.selected{
+  background:#f3eaff;
+  border-color:#8749d9;
 }
-
-.dot.active {
-  background: #ff416b;
+input[type="radio"]{
+  accent-color:#8444d7;
+  margin-right:10px;
 }
-
-.percent {
-  color: #ff416b;
-  font-weight: bold;
+input[type="text"],input[type="email"],input[type="tel"],
+input[type="password"],select{
+  width:100%;
+  padding:14px;
+  border:1.5px solid #ddd;
+  border-radius:12px;
+  font-size:16px;
+  margin:9px 0 14px;
+  outline:none;
 }
-
-.brand {
-  margin-top: 45px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  font-size: 29px;
-  font-weight: bold;
-  color: #ff416b;
+input:focus,select:focus{border-color:#9254e1}
+button{
+  border:none;
+  cursor:pointer;
+  border-radius:12px;
+  padding:14px 18px;
+  font-size:16px;
+  font-weight:bold;
 }
-
-h1 {
-  font-size: 25px;
-  margin-top: 28px;
+.primary{
+  background:linear-gradient(90deg,#9956e8,#7041cf);
+  color:white;
+  width:100%;
+  margin-top:12px;
 }
-
-.subtitle {
-  color: #888;
-  font-size: 16px;
-  line-height: 1.7;
+.secondary{
+  background:#f0e9f9;
+  color:#6d3bb2;
+  width:100%;
+  margin-top:10px;
 }
-
-button {
-  cursor: pointer;
-  border: none;
-  font-weight: bold;
-  border-radius: 12px;
-  transition: 0.2s;
+.note{
+  background:#f8f4ff;
+  padding:12px;
+  border-radius:12px;
+  color:#6c5790;
+  font-size:13px;
+  line-height:1.5;
+  margin:12px 0;
 }
-
-button:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.04);
+.demo-note{
+  background:#fff7e5;
+  color:#735c27;
+  border-radius:12px;
+  padding:12px;
+  font-size:13px;
+  line-height:1.5;
+  margin-bottom:15px;
 }
-
-.main-button {
-  width: 100%;
-  padding: 18px;
-  color: white;
-  background: linear-gradient(100deg, #ff3475, #ff6039);
-  font-size: 17px;
-  box-shadow: 0 8px 20px #ff416b35;
-  margin-top: 22px;
+.question-count{
+  color:#8c62c8;
+  font-size:13px;
+  margin-bottom:8px;
 }
-
-.secondary-button {
-  width: 100%;
-  padding: 15px;
-  background: transparent;
-  border: 1px solid #ddd;
-  color: #666;
-  margin-top: 12px;
+.back-btn{
+  color:#777;
+  background:none;
+  margin-top:10px;
+  width:100%;
 }
-
-.options {
-  display: grid;
-  gap: 12px;
-  margin-top: 30px;
+.small{
+  font-size:12px;
+  color:#888;
+  text-align:center;
+  line-height:1.5;
+  margin-top:20px;
 }
-
-.option {
-  border: 1px solid #e8e8e8;
-  background: #fff;
-  padding: 17px;
-  border-radius: 14px;
-  text-align: left;
-  font-size: 15px;
-  color: #333;
-  width: 100%;
+.reward-card{
+  text-align:center;
+  padding:15px 10px;
+  border-radius:18px;
+  border:2px solid #eadcfb;
+  margin:10px 0;
+  cursor:pointer;
 }
-
-.option:hover {
-  border-color: #ff416b;
-  background: #fff5f8;
+.reward-card.selected{
+  background:#f5eaff;
+  border-color:#904cde;
 }
-
-.option.selected {
-  border: 2px solid #ff416b;
-  background: #fff5f8;
+.reward-card h3{margin:8px}
+.reward-card p{margin:4px;color:#777}
+.trophy{
+  font-size:85px;
+  display:inline-block;
+  animation:bounce 1s infinite;
 }
-
-.reward-option {
-  border: 1px solid #eee;
-  border-radius: 18px;
-  padding: 22px;
-  margin-top: 15px;
-  text-align: left;
-  cursor: pointer;
-  transition: .2s;
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-18px)}
 }
-
-.reward-option:hover {
-  border-color: #ff416b;
-  background: #fff8fa;
+.celebrate-title{
+  color:#8246d8;
+  font-size:29px;
+  font-weight:900;
 }
-
-.reward-option.selected {
-  border: 2px solid #ff416b;
-  background: #fff5f8;
+.celebrate{
+  overflow:hidden;
+  position:relative;
 }
-
-.reward-option h3 {
-  color: #ff416b;
-  margin: 0 0 8px;
+.confetti{
+  position:fixed;
+  top:-30px;
+  pointer-events:none;
+  z-index:5;
+  animation:fall linear forwards;
 }
-
-.reward-option p {
-  color: #777;
-  margin: 0;
-  font-size: 14px;
+@keyframes fall{
+  0%{transform:translateY(-5vh) rotate(0deg);opacity:1}
+  100%{transform:translateY(115vh) rotate(800deg);opacity:0}
 }
-
-.notice {
-  background: #fff5f8;
-  border: 1px solid #ffd5e0;
-  border-radius: 20px;
-  margin: 25px auto;
-  padding: 20px;
-  max-width: 455px;
+.floating{
+  position:fixed;
+  bottom:-50px;
+  pointer-events:none;
+  z-index:1;
+  animation:floatUp linear forwards;
 }
-
-.notice p {
-  color: #777;
-  line-height: 1.6;
-  font-size: 14px;
+@keyframes floatUp{
+  from{transform:translateY(0) rotate(0);opacity:.9}
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
 }
-
-.share-box {
-  background: #fff5f8;
-  border: 1px solid #ffd5e0;
-  border-radius: 20px;
-  margin: 30px auto;
-  padding: 24px;
-  max-width: 455px;
+.share-row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:15px;
 }
-
-.share-box p {
-  color: #777;
-  line-height: 1.6;
-  font-size: 14px;
+.share-row button{
+  flex:1;
+  min-width:100px;
+  font-size:14px;
+  background:#f2eaff;
+  color:#7141bb;
 }
-
-.socials {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
+.toast{
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#282136;
+  color:#fff;
+  padding:12px 20px;
+  border-radius:30px;
+  z-index:20;
+  display:none;
 }
-
-.socials button {
-  flex: 1;
-  background: transparent;
-  padding: 14px 5px;
-  border: 1px solid #ddd;
-  color: #555;
-}
-
-.copy-button {
-  margin-top: 12px;
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #ddd;
-  background: transparent;
-  color: #777;
-}
-
-.trophy {
-  font-size: 65px;
-  margin-top: 30px;
-  animation: trophyBounce 1.5s infinite;
-}
-
-@keyframes trophyBounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
-}
-
-.status {
-  display: inline-block;
-  margin-top: 20px;
-  background: #e8fff1;
-  border: 1px solid #82e4ac;
-  color: #0ba64b;
-  border-radius: 30px;
-  padding: 12px 24px;
-  font-size: 17px;
-  font-weight: bold;
-}
-
-#confetti-container {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 100;
-}
-
-.confetti {
-  position: absolute;
-  top: -30px;
-  animation-name: fall;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
-}
-
-@keyframes fall {
-  0% {
-    transform: translateY(-10vh) rotate(0deg);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(110vh) rotate(720deg);
-    opacity: 0;
-  }
-}
-
-.float {
-  position: fixed;
-  opacity: 0.08;
-  pointer-events: none;
-  animation: floatAround 6s ease-in-out infinite;
-}
-
-@keyframes floatAround {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-25px) rotate(15deg); }
-}
-
-.toast {
-  position: fixed;
-  bottom: 25px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #222;
-  color: white;
-  padding: 13px 22px;
-  border-radius: 30px;
-  opacity: 0;
-  transition: opacity 0.3s;
-  z-index: 200;
-}
-
-.toast.show {
-  opacity: 1;
-}
-
-.hidden {
-  display: none !important;
-}
-
-@media(max-width:600px) {
-  .card { padding: 40px 16px; }
-  .share-box { padding: 18px; }
-  h1 { font-size: 23px; }
+.footer{
+  text-align:center;
+  color:#aaa;
+  font-size:11px;
+  margin-top:22px;
 }
 </style>
 </head>
-
 <body>
 
-<header>
-  <div class="logo">
-    <div class="logo-icon">💗</div>
-    <span>Survey Reward</span>
-  </div>
-</header>
+<div class="container" id="mainCard">
+  <div class="logo">🎁 Survey Reward</div>
+  <div class="subtitle">Complete the survey demo</div>
 
-<div id="confetti-container"></div>
-
-<div class="float" style="top:14%;left:8%;font-size:40px">💗</div>
-<div class="float" style="top:20%;right:8%;font-size:45px">✨</div>
-<div class="float" style="top:52%;left:14%;font-size:35px">⭐</div>
-<div class="float" style="top:55%;right:10%;font-size:38px">🎉</div>
-
-<main class="page">
-<section class="card">
-
-<div class="progress" id="progressBox">
-  <div class="dots" id="dots"></div>
-  <div id="progressText">Welcome</div>
-</div>
-
-<div class="brand">
-  <div class="logo-icon">💗</div>
-  <span>Survey Reward</span>
-</div>
-
-<!-- INTRO -->
-<div id="intro">
-  <h1>Welcome to Survey Reward!</h1>
-  <p class="subtitle">
-    Choose your reward, select your language, and answer our quick survey.
-  </p>
-
-  <div class="notice">
-    <p>🎁 Explore the available reward options and complete the survey.</p>
-    <p>This is an independent demonstration and is not affiliated with Tinder.</p>
+  <div class="progress-wrap">
+    <div class="progress" id="progress"></div>
   </div>
 
-  <button class="main-button" onclick="showRewards()">
-    Get Started
-  </button>
-</div>
+  <!-- PAGE 1: REWARD SELECTION -->
+  <section class="page active" id="page1">
+    <h2>Choose your reward</h2>
+    <p>Select a reward option to begin the survey.</p>
 
-<!-- REWARDS -->
-<div id="rewards" class="hidden">
-  <h1>Choose your reward</h1>
-  <p class="subtitle">Select one option to continue.</p>
-
-  <div class="reward-option" onclick="selectReward(this,'Platinum')">
-    <h3>💎 Platinum — 1 Week</h3>
-    <p>Premium features</p>
-  </div>
-
-  <div class="reward-option" onclick="selectReward(this,'Plus')">
-    <h3>🔥 Plus — 2 Weeks</h3>
-    <p>Unlimited likes &amp; more</p>
-  </div>
-
-  <div class="reward-option" onclick="selectReward(this,'Gold')">
-    <h3>⭐ Gold — 1 Month</h3>
-    <p>See who likes you</p>
-  </div>
-
-  <button class="main-button" onclick="showLanguages()">
-    Continue
-  </button>
-</div>
-
-<!-- LANGUAGES -->
-<div id="languages" class="hidden">
-  <h1>Select language</h1>
-  <p class="subtitle">Choose your preferred language.</p>
-
-  <div class="options">
-    <button class="option" onclick="selectLanguage(this,'English')">🇬🇧 English</button>
-    <button class="option" onclick="selectLanguage(this,'Kiswahili')">🇰🇪 Kiswahili</button>
-    <button class="option" onclick="selectLanguage(this,'Français')">🇫🇷 Français</button>
-    <button class="option" onclick="selectLanguage(this,'Español')">🇪🇸 Español</button>
-    <button class="option" onclick="selectLanguage(this,'Português')">🇧🇷 Português</button>
-    <button class="option" onclick="selectLanguage(this,'Bahasa Indonesia')">🇮🇩 Bahasa Indonesia</button>
-    <button class="option" onclick="selectLanguage(this,'Bahasa Malaysia')">🇲🇾 Bahasa Malaysia</button>
-    <button class="option" onclick="selectLanguage(this,'العربية')">🇸🇦 العربية</button>
-    <button class="option" onclick="selectLanguage(this,'Hausa')">🇳🇬 Hausa</button>
-    <button class="option" onclick="selectLanguage(this,'Yorùbá')">🇳🇬 Yorùbá</button>
-  </div>
-
-  <button class="main-button" onclick="startSurvey()">
-    Start Survey
-  </button>
-</div>
-
-<!-- SURVEY QUESTIONS -->
-<div id="survey" class="hidden">
-  <h1 id="questionTitle"></h1>
-  <p class="subtitle" id="questionText"></p>
-
-  <div class="options" id="questionOptions"></div>
-
-  <button class="main-button" onclick="nextQuestion()">
-    Continue
-  </button>
-
-  <button class="secondary-button" onclick="previousQuestion()">
-    Back
-  </button>
-</div>
-
-<!-- SURVEY COMPLETE -->
-<div id="complete" class="hidden">
-  <div class="trophy">🎉</div>
-  <h1>Survey Completed!</h1>
-  <p class="subtitle">
-    Thank you for taking the time to answer our survey.
-  </p>
-
-  <div class="notice">
-    <p>Your selected reward: <strong id="selectedReward"></strong></p>
-    <p>Your selected language: <strong id="selectedLanguage"></strong></p>
-    <p>Your answers have been completed in this demonstration.</p>
-  </div>
-
-  <button class="main-button" onclick="showFinal()">
-    View Final Celebration
-  </button>
-</div>
-
-<!-- FINAL CELEBRATION -->
-<div id="final" class="hidden">
-
-  <div class="progress">
-    <div class="dots">
-      <span class="dot active"></span>
-      <span class="dot active"></span>
-      <span class="dot active"></span>
-      <span class="dot active"></span>
-      <span class="dot active"></span>
-      <span class="dot active"></span>
-      <span class="dot active"></span>
-    </div>
-    <div>Almost there! <span class="percent">100%</span></div>
-  </div>
-
-  <div class="trophy">🏆</div>
-
-  <div class="status">☑ Reward Activated!</div>
-
-  <h1>Your reward is on its way!</h1>
-
-  <p class="subtitle">
-    Your survey demonstration has been completed.
-  </p>
-
-  <div class="share-box">
-    <h3>✨ Boost your chances!</h3>
-
-    <p>
-      Share this demonstration with at least
-      <strong style="color:#ff416b">1 friend</strong>
-      to spread the fun!
-    </p>
-
-    <button class="main-button" onclick="shareDemo()">
-      💌 Share with a friend
-    </button>
-
-    <div class="socials">
-      <button onclick="shareTo('WhatsApp')">🟢 WhatsApp</button>
-      <button onclick="shareTo('Telegram')">✈️ Telegram</button>
-      <button onclick="shareTo('Twitter')">🐦 Twitter</button>
+    <div class="reward-card" data-reward="Platinum" onclick="selectReward(this)">
+      <h3>💎 Platinum</h3>
+      <p>1 Week</p>
     </div>
 
-    <button class="copy-button" onclick="copyLink()">
-      🔗 Copy survey link
-    </button>
+    <div class="reward-card" data-reward="Plus" onclick="selectReward(this)">
+      <h3>✨ Plus</h3>
+      <p>2 Weeks</p>
+    </div>
 
-    <p style="font-size:12px;margin-top:15px">
-      This is a demonstration page. No reward or subscription is issued.
-    </p>
+    <div class="reward-card" data-reward="Gold" onclick="selectReward(this)">
+      <h3>🏆 Gold</h3>
+      <p>1 Month</p>
+    </div>
+
+    <button class="primary" onclick="goTo(2)">Continue</button>
+  </section>
+
+  <!-- PAGE 2: LANGUAGE -->
+  <section class="page" id="page2">
+    <h2>Choose your language</h2>
+    <p>Select the language you prefer for the survey.</p>
+
+    <label class="option"><input type="radio" name="language" value="English"> English</label>
+    <label class="option"><input type="radio" name="language" value="Swahili"> Kiswahili</label>
+    <label class="option"><input type="radio" name="language" value="French"> Français</label>
+    <label class="option"><input type="radio" name="language" value="Spanish"> Español</label>
+    <label class="option"><input type="radio" name="language" value="Portuguese"> Português</label>
+    <label class="option"><input type="radio" name="language" value="German"> Deutsch</label>
+    <label class="option"><input type="radio" name="language" value="Arabic"> العربية</label>
+    <label class="option"><input type="radio" name="language" value="Hindi"> हिन्दी</label>
+    <label class="option"><input type="radio" name="language" value="Chinese"> 中文</label>
+    <label class="option"><input type="radio" name="language" value="Japanese"> 日本語</label>
+
+    <button class="primary" onclick="goTo(3)">Continue</button>
+    <button class="back-btn" onclick="goTo(1)">← Back</button>
+  </section>
+
+  <!-- PAGE 3-9: SURVEY -->
+  <section class="page" id="page3">
+    <div class="question-count" id="questionCount"></div>
+    <h2 id="questionTitle"></h2>
+    <div id="questionOptions"></div>
+    <button class="primary" onclick="nextQuestion()">Next</button>
+    <button class="back-btn" onclick="previousQuestion()">← Back</button>
+  </section>
+
+  <!-- PAGE 10: SURVEY COMPLETE -->
+  <section class="page" id="page10">
+    <h2>Survey completed! 🎉</h2>
+    <p>Thank you for completing the survey demonstration.</p>
+    <div class="note">You can continue through the remaining demo screens to see the full experience.</div>
+    <button class="primary" onclick="goTo(11)">Continue</button>
+    <button class="back-btn" onclick="goTo(3)">← Review survey</button>
+  </section>
+
+  <!-- PAGE 11: DEMO EMAIL -->
+  <section class="page" id="page11">
+    <h2>Email demo</h2>
+    <p>Enter a test email address to continue the demonstration.</p>
+
+    <div class="demo-note">
+      Demo only. Do not enter an actual account email. Nothing entered here is sent or saved.
+    </div>
+
+    <input type="email" id="demoEmail" placeholder="example@demo.test" autocomplete="off">
+
+    <button class="primary" onclick="goTo(12)">Continue</button>
+    <button class="back-btn" onclick="goTo(10)">← Back</button>
+  </section>
+
+  <!-- PAGE 12: DUMMY PASSWORD -->
+  <section class="page" id="page12">
+    <h2>Demo password step</h2>
+    <p>This screen demonstrates a password-entry page layout only.</p>
+
+    <div class="demo-note">
+      Never enter your real password. Use any fictional text. This field is not submitted or saved.
+    </div>
+
+    <input type="password" id="dummyPassword" placeholder="Type a fake demo password" autocomplete="off">
+
+    <button class="primary" onclick="goTo(13)">Continue</button>
+    <button class="back-btn" onclick="goTo(11)">← Back</button>
+  </section>
+
+  <!-- PAGE 13: SIMULATED EMAIL CODE -->
+  <section class="page" id="page13">
+    <h2>Demo email code</h2>
+    <p>Simulate the email-code screen to see how the demo continues.</p>
+
+    <div class="demo-note">
+      No email is sent. Demo code: <strong>1234</strong>
+    </div>
+
+    <input type="text" id="demoEmailCode" placeholder="Enter demo code 1234"
+           inputmode="numeric" maxlength="4" autocomplete="off">
+
+    <button class="primary" onclick="checkDemoEmailCode()">Verify demo code</button>
+    <button class="back-btn" onclick="goTo(12)">← Back</button>
+  </section>
+
+  <!-- PAGE 14: PHONE NUMBER -->
+  <section class="page" id="page14">
+    <h2>Phone number demo</h2>
+    <p>Enter a fictional number for this demonstration.</p>
+
+    <div class="demo-note">
+      Use a test number only. This demo does not send messages or make calls.
+    </div>
+
+    <div style="display:flex;gap:8px">
+      <select id="countryCode" style="width:42%">
+        <option value="+254">Kenya +254</option>
+        <option value="+1">USA +1</option>
+        <option value="+44">UK +44</option>
+        <option value="+255">Tanzania +255</option>
+        <option value="+256">Uganda +256</option>
+        <option value="+27">South Africa +27</option>
+        <option value="+91">India +91</option>
+        <option value="+234">Nigeria +234</option>
+        <option value="+61">Australia +61</option>
+        <option value="+971">UAE +971</option>
+      </select>
+      <input type="tel" id="demoPhone" placeholder="Fictional number" style="width:58%" autocomplete="off">
+    </div>
+
+    <button class="primary" onclick="goTo(15)">Continue</button>
+    <button class="back-btn" onclick="goTo(13)">← Back</button>
+  </section>
+
+  <!-- PAGE 15: SIMULATED PHONE CODE -->
+  <section class="page" id="page15">
+    <h2>Demo phone code</h2>
+    <p>Enter the example code to finish the demonstration.</p>
+
+    <div class="demo-note">
+      No SMS is sent. Demo code: <strong>1234</strong>
+    </div>
+
+    <input type="text" id="demoPhoneCode" placeholder="Enter demo code 1234"
+           inputmode="numeric" maxlength="4" autocomplete="off">
+
+    <button class="primary" onclick="checkDemoPhoneCode()">Verify demo code</button>
+    <button class="back-btn" onclick="goTo(14)">← Back</button>
+  </section>
+
+  <!-- PAGE 16: COMPLETION -->
+  <section class="page" id="page16">
+    <h2>Demo completed! 🎉</h2>
+    <p>You have reached the end of the Survey Reward demonstration.</p>
+    <button class="primary" onclick="showFinal()">View celebration</button>
+    <button class="back-btn" onclick="goTo(15)">← Back</button>
+  </section>
+
+  <!-- PAGE 17: FINAL CELEBRATION -->
+  <section class="page celebrate" id="page17">
+    <div class="trophy">🏆</div>
+    <div class="celebrate-title">Reward Demo Complete!</div>
+    <h2>🎉 Congratulations! 🎉</h2>
+    <p>Your <strong id="finalReward">reward demo</strong> journey is complete!</p>
+
+    <div class="note">
+      This is a demonstration only. No reward, membership, or subscription is issued.
+    </div>
+
+    <p>Thanks for taking part in the Survey Reward demo.</p>
+
+    <div class="share-row">
+      <button onclick="shareWhatsApp()">WhatsApp</button>
+      <button onclick="shareTelegram()">Telegram</button>
+      <button onclick="shareTwitter()">X / Twitter</button>
+      <button onclick="copyLink()">Copy link</button>
+    </div>
+
+    <button class="secondary" onclick="restart()">Start again</button>
+  </section>
+
+  <div class="footer">
+    Survey Reward Demo · Not affiliated with any third-party service.
   </div>
 </div>
-
-</section>
-</main>
 
 <div class="toast" id="toast">Copied!</div>
 
 <script>
+const pages = 17;
+let currentPage = 1;
+let selectedReward = "";
+let surveyIndex = 0;
+let answers = [];
+
 const questions = [
   {
-    title: "Question 1 of 7",
-    text: "What do you enjoy most about meeting new people?",
-    options: [
-      "Making new friends",
-      "Finding meaningful connections",
-      "Enjoying fun conversations",
-      "Exploring new experiences",
-      "Meeting people with similar interests"
-    ]
+    title:"How often do you use dating or social apps?",
+    options:["Daily","Several times a week","Occasionally","Rarely"]
   },
   {
-    title: "Question 2 of 7",
-    text: "How often do you use Tinder?",
-    options: [
-      "Every day",
-      "Several times a week",
-      "Once a week",
-      "A few times a month",
-      "Rarely"
-    ]
+    title:"What feature matters most to you?",
+    options:["Messaging","Matching","Profile discovery","Privacy settings"]
   },
   {
-    title: "Question 3 of 7",
-    text: "What is your primary goal when using Tinder?",
-    options: [
-      "Long-term relationship",
-      "Meeting new people",
-      "Casual dating",
-     "Making friends",
-     "Exploring my options"
-    ]
+    title:"How would you describe your experience?",
+    options:["Excellent","Good","Average","Poor"]
   },
   {
-    title: "Question 4 of 7",
-    text: "How satisfied are you with the quality of your matches?",
-    options: [
-      "Very satisfied",
-      "Satisfied",
-      "Neutral",
-      "Unsatisfied",
-      "Very unsatisfied"
-    ]
+    title:"How easy is the app to navigate?",
+    options:["Very easy","Easy","Neutral","Difficult"]
   },
   {
-    title: "Question 5 of 7",
-    text: "Have you met anyone from Tinder in person?",
-    options: [
-      "Yes, several people",
-      "Yes, once or twice",
-      "Not yet, but I plan to",
-      "No",
-      "Prefer not to say"
-    ]
+    title:"Which feature would you improve?",
+    options:["Search","Messaging","Profile layout","Notifications"]
   },
   {
-    title: "Question 6 of 7",
-    text: "Would you recommend Tinder to a friend?",
-    options: [
-      "Definitely",
-      "Probably",
-      "Not sure",
-      "Probably not",
-      "Definitely not"
-    ]
+    title:"How likely are you to recommend a social app you enjoy?",
+    options:["Very likely","Likely","Not sure","Unlikely"]
   },
   {
-    title: "Question 7 of 7",
-    text: "Which feature do you use most?",
-    options: [
-      "Swiping and matching",
-      "Messaging",
-      "Discovery",
-      "Likes",
-      "Profile browsing"
-    ]
+    title:"Any other feedback?",
+    options:["More features","Better design","Improved performance","No suggestions"]
   }
 ];
 
-let reward = "";
-let language = "";
-let questionIndex = 0;
-let answers = {};
-let celebrationStarted = false;
-
-function hideAll() {
-  ["intro","rewards","languages","survey","complete","final"]
-    .forEach(id => document.getElementById(id).classList.add("hidden"));
-}
-
-function showRewards() {
-  hideAll();
-  document.getElementById("rewards").classList.remove("hidden");
-  setProgress(1,8);
-}
-
-function selectReward(el, value) {
-  document.querySelectorAll(".reward-option")
-    .forEach(o => o.classList.remove("selected"));
+function selectReward(el){
+  document.querySelectorAll(".reward-card").forEach(card=>card.classList.remove("selected"));
   el.classList.add("selected");
-  reward = value;
+  selectedReward = el.dataset.reward;
 }
 
-function showLanguages() {
-  if (!reward) {
-    showToast("Please select a reward first.");
+function goTo(n){
+  if(n===2 && !selectedReward){
+    toast("Please select a reward option first");
     return;
   }
-  hideAll();
-  document.getElementById("languages").classList.remove("hidden");
-  setProgress(2,8);
-}
-
-function selectLanguage(el, value) {
-  document.querySelectorAll("#languages .option")
-    .forEach(o => o.classList.remove("selected"));
-  el.classList.add("selected");
-  language = value;
-}
-
-function startSurvey() {
-  if (!language) {
-    showToast("Please select a language.");
+  if(n===3 && !document.querySelector('input[name="language"]:checked')){
+    toast("Please choose a language");
     return;
   }
 
-  questionIndex = 0;
-  answers = {};
-  hideAll();
-  document.getElementById("survey").classList.remove("hidden");
-  renderQuestion();
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  const target=document.getElementById("page"+n);
+  if(target) target.classList.add("active");
+
+  currentPage=n;
+  updateProgress();
+
+  if(n===3) renderQuestion();
 }
 
-function renderQuestion() {
-  const q = questions[questionIndex];
+function updateProgress(){
+  const pct = Math.round((currentPage/pages)*100);
+  document.getElementById("progress").style.width=pct+"%";
+}
 
-  document.getElementById("questionTitle").textContent = q.title;
-  document.getElementById("questionText").textContent = q.text;
+function renderQuestion(){
+  const q=questions[surveyIndex];
+  document.getElementById("questionCount").textContent=
+    "Question "+(surveyIndex+1)+" of "+questions.length;
+  document.getElementById("questionTitle").textContent=q.title;
 
-  const container = document.getElementById("questionOptions");
-  container.innerHTML = "";
+  const box=document.getElementById("questionOptions");
+  box.innerHTML="";
 
-  q.options.forEach(option => {
-    const button = document.createElement("button");
-    button.className = "option";
-    button.textContent = option;
+  q.options.forEach(option=>{
+    const label=document.createElement("label");
+    label.className="option";
+    label.innerHTML='<input type="radio" name="surveyAnswer" value="">';
+    label.querySelector("input").value=option;
+    label.append(document.createTextNode(option));
+    if(answers[surveyIndex]===option) label.classList.add("selected");
 
-    if (answers[questionIndex] === option) {
-      button.classList.add("selected");
-    }
-
-    button.onclick = () => {
-      answers[questionIndex] = option;
-      container.querySelectorAll(".option")
-        .forEach(o => o.classList.remove("selected"));
-      button.classList.add("selected");
+    label.querySelector("input").checked=answers[surveyIndex]===option;
+    label.onclick=()=>{
+      box.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));
+      label.classList.add("selected");
     };
-
-    container.appendChild(button);
+    box.appendChild(label);
   });
-
-  setProgress(questionIndex + 3, 8);
 }
 
-function nextQuestion() {
-  if (!answers[questionIndex]) {
-    showToast("Please select an answer.");
+function nextQuestion(){
+  const chosen=document.querySelector('input[name="surveyAnswer"]:checked');
+  if(!chosen){
+    toast("Please select an answer");
     return;
   }
-
-  if (questionIndex < questions.length - 1) {
-    questionIndex++;
+  answers[surveyIndex]=chosen.value;
+  if(surveyIndex<questions.length-1){
+    surveyIndex++;
     renderQuestion();
-  } else {
-    showComplete();
+  }else{
+    goTo(10);
   }
 }
 
-function previousQuestion() {
-  if (questionIndex > 0) {
-    questionIndex--;
+function previousQuestion(){
+  if(surveyIndex>0){
+    surveyIndex--;
     renderQuestion();
-  } else {
-    hideAll();
-    document.getElementById("languages").classList.remove("hidden");
+  }else{
+    goTo(2);
   }
 }
 
-function showComplete() {
-  hideAll();
-  document.getElementById("complete").classList.remove("hidden");
-  document.getElementById("selectedReward").textContent = reward;
-  document.getElementById("selectedLanguage").textContent = language;
-  setProgress(8,8);
-}
-
-function showFinal() {
-  hideAll();
-  document.getElementById("final").classList.remove("hidden");
-
-  if (!celebrationStarted) {
-    celebrationStarted = true;
-    startCelebration();
+function checkDemoEmailCode(){
+  if(document.getElementById("demoEmailCode").value.trim()==="1234"){
+    goTo(14);
+  }else{
+    toast("Use the demo code 1234");
   }
 }
 
-function setProgress(step,total) {
-  const dots = document.getElementById("dots");
-  dots.innerHTML = "";
-
-  for (let i = 0; i < total; i++) {
-    const dot = document.createElement("span");
-    dot.className = "dot" + (i < step ? " active" : "");
-    dots.appendChild(dot);
-  }
-
-  document.getElementById("progressText").innerHTML =
-    "Step " + step + " of " + total +
-    " <span class='percent'>" +
-    Math.round(step / total * 100) + "%</span>";
-}
-
-/* CELEBRATION */
-function launchConfetti() {
-  const container = document.getElementById("confetti-container");
-  const symbols = ["🎉","✨","⭐","💗","🎊","🟠","🥳"];
-
-  for (let i = 0; i < 90; i++) {
-    const particle = document.createElement("div");
-    particle.className = "confetti";
-    particle.textContent = symbols[
-      Math.floor(Math.random() * symbols.length)
-    ];
-
-    particle.style.left = Math.random() * 100 + "vw";
-    particle.style.fontSize = (14 + Math.random() * 24) + "px";
-    particle.style.animationDuration = (3 + Math.random() * 4) + "s";
-    particle.style.animationDelay = Math.random() * 1.5 + "s";
-
-    container.appendChild(particle);
-    setTimeout(() => particle.remove(), 8500);
+function checkDemoPhoneCode(){
+  if(document.getElementById("demoPhoneCode").value.trim()==="1234"){
+    goTo(16);
+  }else{
+    toast("Use the demo code 1234");
   }
 }
 
-function startCelebration() {
-  launchConfetti();
-  setInterval(launchConfetti, 3000);
-}
+let celebrationStarted=false;
 
-/* SHARING */
-function shareDemo() {
-  if (navigator.share) {
-    navigator.share({
-      title: "Survey Reward",
-      text: "Check out this Survey Reward demonstration!",
-      url: window.location.href
-    }).catch(() => {});
-  } else {
-    copyLink();
+function showFinal(){
+  document.getElementById("finalReward").textContent=selectedReward+" demo reward";
+  goTo(17);
+  if(!celebrationStarted){
+    celebrationStarted=true;
+    launchConfetti();
+    setInterval(launchConfetti,3000);
+    setInterval(createFloating,700);
   }
 }
 
-function shareTo(platform) {
-  const link = encodeURIComponent(window.location.href);
-  const text = encodeURIComponent("Check out this Survey Reward demo!");
-  let url = "";
-
-  if (platform === "WhatsApp")
-    url = "https://wa.me/?text=" + text + "%20" + link;
-
-  if (platform === "Telegram")
-    url = "https://t.me/share/url?url=" + link + "&text=" + text;
-
-  if (platform === "Twitter")
-    url = "https://twitter.com/intent/tweet?text=" + text + "&url=" + link;
-
-  if (url) window.open(url, "_blank");
+function launchConfetti(){
+  const symbols=["🎉","✨","⭐","💗","🎊","🟠","💜","🌟"];
+  for(let i=0;i<90;i++){
+    const el=document.createElement("div");
+    el.className="confetti";
+    el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=Math.random()*100+"vw";
+    el.style.fontSize=(12+Math.random()*25)+"px";
+    el.style.animationDuration=(3+Math.random()*4)+"s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),7500);
+  }
 }
 
-function copyLink() {
-  navigator.clipboard.writeText(window.location.href)
-    .then(() => showToast("Survey link copied!"))
-    .catch(() => showToast("Unable to copy link."));
+function createFloating(){
+  const symbols=["💗","⭐","✨","💖","🌟","🎈"];
+  const el=document.createElement("div");
+  el.className="floating";
+  el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(15+Math.random()*20)+"px";
+  el.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),10000);
 }
 
-function showToast(message) {
-  const toast = document.getElementById("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 2500);
+function shareWhatsApp(){
+  const text=encodeURIComponent("I completed a Survey Reward demonstration!");
+  window.open("https://wa.me/?text="+text,"_blank");
 }
+function shareTelegram(){
+  const text=encodeURIComponent("I completed a Survey Reward demonstration!");
+  window.open("https://t.me/share/url?url="+encodeURIComponent(location.href)+"&text="+text,"_blank");
+}
+function shareTwitter(){
+  const text=encodeURIComponent("I completed a Survey Reward demonstration!");
+  window.open("https://twitter.com/intent/tweet?text="+text,"_blank");
+}
+function copyLink(){
+  navigator.clipboard.writeText(location.href)
+    .then(()=>toast("Link copied!"))
+    .catch(()=>toast("Unable to copy link"));
+}
+function toast(message){
+  const el=document.getElementById("toast");
+  el.textContent=message;
+  el.style.display="block";
+  setTimeout(()=>el.style.display="none",2400);
+}
+function restart(){
+  selectedReward="";
+  surveyIndex=0;
+  answers=[];
+  celebrationStarted=false;
+
+  document.querySelectorAll(".reward-card").forEach(c=>c.classList.remove("selected"));
+  document.querySelectorAll('input[name="language"]').forEach(i=>i.checked=false);
+  document.getElementById("demoEmail").value="";
+  document.getElementById("dummyPassword").value="";
+  document.getElementById("demoEmailCode").value="";
+  document.getElementById("demoPhone").value="";
+  document.getElementById("demoPhoneCode").value="";
+
+  goTo(1);
+}
+
+document.querySelectorAll('input[name="language"]').forEach(input=>{
+  input.addEventListener("change",()=>{
+    document.querySelectorAll('input[name="language"]').forEach(x=>{
+      x.closest(".option").classList.remove("selected");
+    });
+    input.closest(".option").classList.add("selected");
+  });
+});
+
+updateProgress();
 </script>
-
 </body>
 </html>
